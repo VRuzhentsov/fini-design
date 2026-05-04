@@ -1,0 +1,148 @@
+<!doctype html><html><head><meta charset="utf-8"><title>DeviceView</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<script src="_theme.js" defer></script>
+<style>
+  html,body{margin:0;background:var(--color-page-bg);font-family:var(--font-sans);color:var(--fg-1)}
+  body{padding:12px;display:flex;flex-direction:column;gap:14px;box-sizing:border-box}
+
+  /* Header bar (back · title · presence) */
+  .header{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--color-base-200);border-radius:12px;padding:8px 12px;box-sizing:border-box}
+  .header .back{font-size:13px;font-weight:500;color:var(--fg-3);text-decoration:none;display:inline-flex;align-items:center;gap:2px}
+  .header .back:hover{color:var(--fg-2)}
+  .header .title{font-size:13px;font-weight:600;color:var(--fg-1)}
+  .header .presence{font-size:11px;color:var(--fg-3);opacity:0.85}
+  .header .presence.online{color:var(--color-success)}
+
+  /* Sections */
+  .sect{background:var(--color-base-200);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px;box-sizing:border-box}
+  .sect h2{margin:0;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--fg-3);opacity:0.85}
+  .help{font-size:11px;color:var(--fg-3);line-height:1.4;margin:0}
+
+  /* List groups */
+  .slg{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border-radius:8px;overflow:hidden}
+  .sli{display:flex;min-height:40px;align-items:center;gap:10px;background:var(--color-base-100);border-bottom:1px solid var(--color-border-soft);padding:7px 12px;font-size:13px;color:var(--fg-1);box-sizing:border-box}
+  .slg > .sli:last-child{border-bottom:0}
+  .leading{flex-shrink:0;display:inline-flex;align-items:center}
+  .twocol{display:flex;flex:1;min-width:0;align-items:center;justify-content:space-between;gap:8px}
+  .start{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+  .start.bold{font-weight:600}
+  .end{flex-shrink:0;font-size:11px;color:var(--fg-3);opacity:0.85;text-align:right}
+  .end.synced{color:var(--color-success)}
+  .end.syncing{color:var(--color-warning)}
+
+  /* Presence dot */
+  .dot{width:10px;height:10px;border-radius:999px;flex-shrink:0;background:var(--fg-5)}
+  .dot.online{background:var(--color-success)}
+
+  /* Checkbox (mapped space toggle) */
+  .check{appearance:none;width:18px;height:18px;border:1.5px solid var(--fg-5);border-radius:4px;background:transparent;cursor:pointer;position:relative;flex-shrink:0;margin:0;display:inline-flex;align-items:center;justify-content:center}
+  .check:hover{border-color:var(--fg-3)}
+  .check:checked{background:var(--color-success);border-color:var(--color-success)}
+  .check:checked::after{content:"";position:absolute;left:5px;top:2px;width:5px;height:9px;border:solid #fff;border-width:0 1.8px 1.8px 0;transform:rotate(45deg)}
+
+  /* Buttons */
+  .btn-row{display:flex;align-items:center;gap:8px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;height:30px;padding:0 12px;border-radius:6px;font:inherit;font-size:12px;font-weight:500;border:0;cursor:pointer;white-space:nowrap}
+  .btn-primary{background:var(--color-primary);color:var(--color-primary-content,#fff)}
+  .btn-primary:hover{filter:brightness(0.92)}
+  .btn-primary:disabled{opacity:0.45;cursor:not-allowed}
+  .btn-ghost{background:transparent;color:var(--fg-2)}
+  .btn-ghost:hover{background:var(--color-base-300)}
+  .btn-error{background:var(--color-error);color:#fff}
+  .btn-error:hover{filter:brightness(0.92)}
+
+  /* Warning callout */
+  .callout{background:var(--color-base-100);border:1px solid var(--color-warning);border-radius:8px;padding:10px 12px;font-size:12px;color:var(--fg-2);line-height:1.45}
+  .callout .title{font-weight:600;color:var(--color-warning);margin-bottom:4px;font-size:11.5px}
+</style></head><body>
+
+  <!-- Header -->
+  <div class="header">
+    <a href="#" class="back">‹ Settings</a>
+    <span class="title">Device</span>
+    <span class="presence online">Online</span>
+  </div>
+
+  <!-- Device identity -->
+  <section class="sect">
+    <ul class="slg">
+      <li class="sli">
+        <span class="leading"><span class="dot online"></span></span>
+        <div class="twocol">
+          <span class="start bold">Thinkpad · Linux</span>
+          <span class="end">Online</span>
+        </div>
+      </li>
+      <li class="sli">
+        <div class="twocol">
+          <span class="start">Paired</span>
+          <span class="end">Mar 14, 14:08</span>
+        </div>
+      </li>
+      <li class="sli">
+        <div class="twocol">
+          <span class="start">Last seen</span>
+          <span class="end">Today, 14:22</span>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- Mapped spaces -->
+  <section class="sect">
+    <h2>Mapped spaces</h2>
+    <p class="help">Select spaces to sync with this device. Changes apply symmetrically for this pair.</p>
+    <ul class="slg">
+      <li class="sli">
+        <span class="leading"><input class="check" type="checkbox" checked></span>
+        <div class="twocol">
+          <span class="start">Personal</span>
+          <span class="end synced">last synced: Today, 14:22</span>
+        </div>
+      </li>
+      <li class="sli">
+        <span class="leading"><input class="check" type="checkbox" checked></span>
+        <div class="twocol">
+          <span class="start">Family</span>
+          <span class="end syncing">Syncing</span>
+        </div>
+      </li>
+      <li class="sli">
+        <span class="leading"><input class="check" type="checkbox"></span>
+        <div class="twocol">
+          <span class="start">Work</span>
+        </div>
+      </li>
+      <li class="sli">
+        <span class="leading"><input class="check" type="checkbox" checked></span>
+        <div class="twocol">
+          <span class="start">Side projects</span>
+          <span class="end synced">last synced: Yesterday, 21:04</span>
+        </div>
+      </li>
+    </ul>
+
+    <div class="btn-row">
+      <button class="btn btn-primary">Save mappings</button>
+      <button class="btn btn-ghost">Reload</button>
+    </div>
+
+    <ul class="slg">
+      <li class="sli">
+        <div class="twocol">
+          <span class="start">Sync status</span>
+          <span class="end">pending 2 · outbox 0 · acked 184</span>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- Actions -->
+  <section class="sect">
+    <h2>Actions</h2>
+    <div class="btn-row">
+      <button class="btn btn-error">Unpair</button>
+    </div>
+  </section>
+
+</body></html>

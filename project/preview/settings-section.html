@@ -1,0 +1,141 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Settings section</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<script src="_theme.js" defer></script>
+<style>
+  html,body{margin:0;background:var(--color-page-bg);font-family:var(--font-sans);color:var(--fg-1)}
+  body{padding:12px;display:flex;flex-direction:column;gap:12px;box-sizing:border-box}
+
+  /* Section card */
+  .sect{background:var(--color-base-200);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:12px;box-sizing:border-box}
+  .sect h2{margin:0;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--fg-3);opacity:0.9}
+
+  /* SettingsListGroup */
+  .slg{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0;border-radius:8px;overflow:hidden}
+
+  /* SettingsListItem */
+  .sli{display:block;width:100%}
+  .sli > *{display:flex;min-height:40px;width:100%;align-items:center;gap:10px;border-bottom:1px solid var(--color-border-soft);background:var(--color-base-100);padding:7px 12px;text-align:left;font-size:13px;color:var(--fg-1);text-decoration:none;border-left:0;border-right:0;border-top:0;font-family:inherit;box-sizing:border-box}
+  .slg > li:last-child > *{border-bottom:0}
+  .sli a:hover, .sli button.row:hover{background:var(--color-base-300)}
+  .sli button.row{cursor:pointer}
+
+  .leading,.trailing{flex-shrink:0;display:inline-flex;align-items:center}
+  .content{min-width:0;flex:1;font-weight:500}
+  .twocol{display:flex;min-width:0;flex:1;align-items:center;justify-content:space-between;gap:8px}
+  .twocol .start{min-width:0;flex:1;font-weight:500;display:flex;align-items:center;min-height:24px}
+  .truncate{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+  .twocol .end{max-width:50%;flex-shrink:0;text-align:right;color:var(--fg-3);font-size:11.5px;display:inline-flex;align-items:center;gap:6px;justify-content:flex-end;opacity:0.85;min-width:0}
+
+  .chev{color:var(--fg-4);font-size:14px;line-height:1}
+  .dot{width:10px;height:10px;border-radius:999px;background:#22c55e;flex-shrink:0}
+  .dot.off{background:var(--fg-5)}
+  .add{font-size:15px;color:var(--fg-3);width:14px;text-align:center;line-height:1}
+  .ext{color:var(--fg-4);font-size:12px}
+
+  /* Inputs */
+  .input{height:28px;border-radius:6px;border:1px solid var(--color-border-strong);background:var(--color-base-100);color:var(--fg-1);padding:0 8px;font:inherit;font-size:12.5px;width:100%;min-width:0;outline:0;box-sizing:border-box}
+  .input:focus{border-color:var(--color-primary)}
+
+  /* Buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;height:26px;padding:0 9px;border-radius:6px;font:inherit;font-size:11.5px;font-weight:500;border:0;cursor:pointer;white-space:nowrap;flex-shrink:0}
+  .btn-xs{height:22px;padding:0 7px;font-size:11px;border-radius:5px}
+  .btn-primary{background:var(--color-primary);color:var(--color-primary-content,#fff)}
+  .btn-ghost{background:transparent;color:var(--fg-2)}
+  .btn-ghost:hover{background:var(--color-base-300)}
+
+  .row-actions{display:inline-flex;align-items:center;justify-content:flex-end;gap:6px;min-width:0;flex-wrap:wrap}
+
+  /* Icon button (kebab / 3 dots) */
+  .icon-btn{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:999px;border:0;background:transparent;color:var(--fg-3);cursor:pointer;flex-shrink:0;padding:0}
+  .icon-btn:hover{background:var(--color-base-300);color:var(--fg-2)}
+  .icon-btn svg{width:16px;height:16px;fill:currentColor;display:block}
+</style></head><body>
+
+  <!-- Spaces -->
+  <section class="sect">
+    <h2>Spaces</h2>
+    <ul class="slg">
+      <li class="sli"><div>
+        <div class="twocol">
+          <div class="start"><span class="truncate">Personal</span></div>
+          <div class="end"><button class="icon-btn" aria-label="Actions"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button></div>
+        </div>
+      </div></li>
+      <li class="sli"><div>
+        <div class="twocol">
+          <div class="start"><span class="truncate">Work</span></div>
+          <div class="end"><button class="icon-btn" aria-label="Actions"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button></div>
+        </div>
+      </div></li>
+      <li class="sli"><div>
+        <div class="twocol">
+          <div class="start"><input class="input" value="Side projects" /></div>
+          <div class="end"><div class="row-actions"><button class="btn btn-primary">Save</button><button class="btn btn-ghost">Cancel</button></div></div>
+        </div>
+      </div></li>
+    </ul>
+    <ul class="slg">
+      <li class="sli"><div>
+        <div class="twocol">
+          <div class="start"><input class="input" placeholder="New space name" /></div>
+          <div class="end"><button class="btn btn-primary">Add</button></div>
+        </div>
+      </div></li>
+    </ul>
+  </section>
+
+  <!-- Devices -->
+  <section class="sect">
+    <h2>Devices</h2>
+    <ul class="slg">
+      <li class="sli"><a href="#">
+        <span class="leading"><span class="dot"></span></span>
+        <div class="twocol">
+          <div class="start"><span class="truncate">Thinkpad · Linux</span></div>
+          <div class="end">Online</div>
+        </div>
+        <span class="trailing chev">›</span>
+      </a></li>
+      <li class="sli"><a href="#">
+        <span class="leading"><span class="dot off"></span></span>
+        <div class="twocol">
+          <div class="start"><span class="truncate">Pixel 8</span></div>
+          <div class="end">Offline</div>
+        </div>
+        <span class="trailing chev">›</span>
+      </a></li>
+      <li class="sli"><a href="#">
+        <span class="leading add">+</span>
+        <div class="content">Add device</div>
+        <span class="trailing chev">›</span>
+      </a></li>
+    </ul>
+  </section>
+
+  <!-- Appearance (ThemeSelector) -->
+  <section class="sect">
+    <h2>Appearance</h2>
+    <ul class="slg">
+      <li class="sli"><div>
+        <div class="twocol">
+          <div class="start">Theme</div>
+          <div class="end"><button class="btn btn-ghost" style="height:auto;padding:0;font-size:12px;color:var(--fg-2)">System ⌄</button></div>
+        </div>
+      </div></li>
+    </ul>
+  </section>
+
+  <!-- About -->
+  <section class="sect">
+    <h2>About</h2>
+    <ul class="slg">
+      <li class="sli"><div>
+        <div class="twocol"><div class="start">Version</div><div class="end">0.4.2</div></div>
+      </div></li>
+      <li class="sli"><a href="#" style="color:var(--color-primary)">
+        <div class="twocol"><div class="start">Source code</div><div class="end ext">↗</div></div>
+      </a></li>
+    </ul>
+  </section>
+
+</body></html>
