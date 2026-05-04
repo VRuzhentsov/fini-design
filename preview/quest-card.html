@@ -1,0 +1,135 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Active quest card</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="_quest-editor.css">
+<link rel="stylesheet" href="_reminder.css">
+<script src="_theme.js" defer></script>
+<style>
+  html,body{margin:0;background:var(--color-page-bg);font-family:var(--font-sans);color:var(--fg-1)}
+  .wrap{padding:24px 20px;max-width:380px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+  .lbl{font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:var(--fg-4);font-weight:600;margin-bottom:8px}
+
+  /* Default (collapsed) active card */
+  .card{background:var(--color-base-100);border-radius:14px;box-shadow:0 1px 3px rgba(0,0,0,0.06),0 6px 16px rgba(0,0,0,0.05);padding:16px 14px 14px;position:relative;border:1px solid var(--color-border-soft)}
+  :root[data-theme="dark"] .card{box-shadow:0 1px 3px rgba(0,0,0,0.4),0 6px 16px rgba(0,0,0,0.35)}
+  .top{display:flex;align-items:flex-start;gap:10px}
+  h2{margin:0;flex:1;font-size:16px;font-weight:600;line-height:1.3;letter-spacing:-0.01em;padding-top:2px;color:var(--fg-1)}
+  .meta{display:flex;align-items:center;gap:6px;flex-shrink:0}
+  .sp-badge{font-size:10px;font-weight:600;padding:3px 8px;border-radius:5px;line-height:1.3}
+  .sp-badge.personal{background:var(--space-color-personal);color:#fff}
+  .sp-badge.family{background:var(--space-color-family);color:#1a1a1a}
+  .sp-badge.work{background:var(--space-color-work);color:#fff}
+  .kebab{width:26px;height:26px;border:0;border-radius:8px;background:transparent;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--fg-4);padding:0;font-size:18px;font-weight:700;line-height:1}
+  .kebab:hover{background:var(--color-base-200);color:var(--fg-1)}
+
+  /* Hold-to-act actions */
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .big{position:relative;height:52px;border:0;border-radius:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform 120ms;overflow:hidden;user-select:none;-webkit-tap-highlight-color:transparent}
+  .big:active{transform:scale(0.97)}
+  .big.abandon{background:var(--color-base-200);color:var(--fg-5)}
+  .big.complete{background:var(--color-success);color:#fff;box-shadow:0 4px 10px rgba(0,184,107,0.3)}
+  .big .fill{position:absolute;inset:0;background:rgba(0,0,0,0.12);transform-origin:left center;transform:scaleX(0);transition:transform 120ms linear;pointer-events:none}
+  :root[data-theme="dark"] .big.abandon .fill{background:rgba(255,255,255,0.10)}
+  .big.complete .fill{background:rgba(255,255,255,0.25)}
+  .big.active .fill{animation:fillBar 900ms linear forwards}
+  .big.released .fill{transition:transform 220ms cubic-bezier(0.4,0,0.2,1);transform:scaleX(0)}
+  .big.done .fill{transform:scaleX(1);animation:none}
+  @keyframes fillBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  .big .gly{position:relative;z-index:1;pointer-events:none}
+  .glyph{display:inline-block;position:relative;width:22px;height:22px}
+  .glyph.x::before,.glyph.x::after{content:"";position:absolute;left:50%;top:50%;width:22px;height:3px;background:currentColor;border-radius:2px}
+  .glyph.x::before{transform:translate(-50%,-50%) rotate(45deg)}
+  .glyph.x::after{transform:translate(-50%,-50%) rotate(-45deg)}
+  .glyph.check::before{content:"";position:absolute;left:2px;top:11px;width:7px;height:3px;background:currentColor;border-radius:2px;transform:rotate(45deg);transform-origin:left center}
+  .glyph.check::after{content:"";position:absolute;left:8px;top:14px;width:14px;height:3px;background:currentColor;border-radius:2px;transform:rotate(-45deg);transform-origin:left center}
+
+  .spec{background:var(--color-base-200);border-radius:10px;padding:12px 14px;font-size:12px;color:var(--fg-3);line-height:1.6}
+  .spec b{color:var(--fg-1)}
+  .spec code{font-family:var(--font-mono);font-size:11px;background:var(--color-base-100);padding:1px 5px;border-radius:3px;color:var(--fg-2)}
+  .xref{font-family:var(--font-mono);font-size:11px;color:var(--color-primary);background:color-mix(in srgb, var(--color-primary) 12%, transparent);padding:1px 6px;border-radius:4px}
+</style></head><body>
+<div class="wrap">
+  <div>
+    <div class="lbl">Default · collapsed · hold-to-act</div>
+    <div class="card">
+      <div class="top">
+        <h2>Ship MVP to Linux flatpak</h2>
+        <div class="meta">
+          <span class="sp-badge personal">Personal</span>
+          <button class="kebab" title="More">⋮</button>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="big abandon" aria-label="Abandon (hold)">
+          <span class="fill"></span><span class="gly"><span class="glyph x"></span></span>
+        </button>
+        <button class="big complete" aria-label="Complete (hold)">
+          <span class="fill"></span><span class="gly"><span class="glyph check"></span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="lbl">Expanded for editing · embeds <span class="xref">QuestEditor</span></div>
+    <div id="qe-card"></div>
+  </div>
+
+  <div>
+    <div class="lbl">Family</div>
+    <div class="card">
+      <div class="top">
+        <h2>Reply to Mum about Easter</h2>
+        <div class="meta">
+          <span class="sp-badge family">Family</span>
+          <button class="kebab" title="More">⋮</button>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="big abandon"><span class="fill"></span><span class="gly"><span class="glyph x"></span></span></button>
+        <button class="big complete"><span class="fill"></span><span class="gly"><span class="glyph check"></span></span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="spec">The expanded state is the shared <b>QuestEditor</b> component (<code>_quest-editor.html</code> + <code>_quest-editor.css</code>). The same markup is used by the quest list row when expanded — single source of truth for inline editing.</div>
+</div>
+
+<script>
+// Mount shared QuestEditor + wire Date button to Reminder popover
+Promise.all([
+  fetch('_quest-editor.html').then(r=>r.text()),
+  fetch('_reminder.html').then(r=>r.text())
+]).then(([qe, rem]) => {
+  const host = document.getElementById('qe-card');
+  host.innerHTML = qe;
+  const card = host.querySelector('.qe');
+  const dateBtn = card.querySelector('[data-open-reminder]');
+  let open = false, popover = null;
+  dateBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (open) { popover.remove(); popover = null; open = false; return; }
+    const tmp = document.createElement('div');
+    tmp.innerHTML = rem;
+    popover = tmp.querySelector('.rem');
+    card.appendChild(popover);
+    open = true;
+  });
+  document.addEventListener('click', (e) => {
+    if (open && popover && !popover.contains(e.target) && !dateBtn.contains(e.target)) {
+      popover.remove(); popover = null; open = false;
+    }
+  });
+});
+
+// Hold-to-act
+(function(){
+  const HOLD_MS=900;
+  document.querySelectorAll('.big').forEach(btn=>{
+    let timer=null,fired=false;
+    const start=(e)=>{if(e.type==='mousedown'&&e.button!==0)return;e.preventDefault();fired=false;btn.classList.remove('released','done');btn.classList.add('active');timer=setTimeout(()=>{fired=true;btn.classList.remove('active');btn.classList.add('done');setTimeout(()=>btn.classList.remove('done'),800);},HOLD_MS);};
+    const end=()=>{if(timer){clearTimeout(timer);timer=null}if(!fired){btn.classList.remove('active');btn.classList.add('released');setTimeout(()=>btn.classList.remove('released'),220);}};
+    btn.addEventListener('mousedown',start);btn.addEventListener('touchstart',start,{passive:false});btn.addEventListener('mouseup',end);btn.addEventListener('mouseleave',end);btn.addEventListener('touchend',end);btn.addEventListener('touchcancel',end);
+  });
+})();
+</script>
+</body></html>

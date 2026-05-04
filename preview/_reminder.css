@@ -1,0 +1,35 @@
+/* Reminder popover — date/time/repeat picker.
+   Mirrors the design system reference: search, quick chips, mini calendar, time + repeat.
+   All colors via tokens. */
+.rem{width:300px;background:var(--color-base-100);border:1px solid var(--color-border-soft);border-radius:14px;box-shadow:0 14px 36px rgba(0,0,0,0.18);padding:12px;font-family:var(--font-sans);color:var(--fg-1)}
+:root[data-theme="dark"] .rem{box-shadow:0 14px 36px rgba(0,0,0,0.6)}
+
+.rem-search{display:flex;align-items:center;gap:8px;width:100%;padding:9px 12px;border-radius:10px;border:1.5px solid var(--color-primary);background:transparent;color:var(--fg-1);font:400 14px/1 var(--font-sans);outline:none}
+.rem-search input{border:0;background:transparent;outline:none;color:inherit;font:inherit;flex:1;padding:0}
+.rem-search input::placeholder{color:var(--fg-4)}
+.rem-search svg{width:16px;height:16px;stroke:var(--fg-4);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+
+.rem-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.rem-chip{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:10px;background:var(--color-base-200);color:var(--fg-1);font:600 13px/1 var(--font-sans);border:0;cursor:pointer}
+.rem-chip:hover{background:var(--color-base-300)}
+.rem-chip svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+.rem-cal{padding:10px 4px 6px;border-top:1px solid var(--color-border-soft);margin-top:10px}
+.rem-cal-head{display:grid;grid-template-columns:repeat(7,1fr);gap:0;font:500 11px/1 var(--font-sans);color:var(--fg-4);text-transform:none;padding-bottom:8px}
+.rem-cal-head span{text-align:center}
+.rem-cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.rem-cal-grid button{border:0;background:transparent;cursor:pointer;font:600 14px/1 var(--font-sans);color:var(--fg-1);padding:9px 0;border-radius:8px;text-align:center}
+.rem-cal-grid button:hover{background:var(--color-base-200)}
+.rem-cal-grid button.muted{color:var(--fg-5);font-weight:500}
+.rem-cal-grid button.today{color:var(--color-success)}
+.rem-cal-grid button.selected{background:var(--color-primary);color:var(--color-primary-content)}
+.rem-cal-grid button.month-mark{font-size:11px;line-height:1.15;font-weight:600}
+
+.rem-row{display:flex;align-items:center;gap:10px;padding:11px 4px;border-top:1px solid var(--color-border-soft);font:500 14px/1 var(--font-sans);color:var(--fg-1);cursor:pointer;border-radius:0}
+.rem-row:hover{background:var(--color-base-200);border-radius:8px;border-top-color:transparent;padding:11px 8px;margin:0 -4px}
+.rem-row .ic{width:18px;height:18px;color:var(--fg-3);flex-shrink:0;display:inline-flex}
+.rem-row .ic svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.rem-row .label{flex:1}
+.rem-row .end{color:var(--fg-4);font-size:18px;line-height:1;font-weight:300}
+.rem-row .chev{color:var(--fg-4)}
+.rem-row .chev svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}

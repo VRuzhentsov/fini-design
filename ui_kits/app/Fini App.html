@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Fini — UI Kit</title>
+<link rel="stylesheet" href="../../colors_and_type.css"/>
+<link rel="stylesheet" href="kit.css"/>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel" src="Components.jsx"></script>
+<script type="text/babel" data-presets="react">
+const { useState, useEffect, useMemo } = React;
+
+// --- Sample data ---
+const SPACES = [
+  { id: '1', name: 'Personal' },
+  { id: '2', name: 'Family' },
+  { id: '3', name: 'Work' },
+];
+
+const today = new Date();
+const iso = (d) => d.toISOString().slice(0,10);
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+
+const INITIAL_QUESTS = [
+  { id: 'q1', title: 'Ship MVP to Linux flatpak', description: 'Verify build, push to flathub, tag release. Remember to update the desktop file.', space_id: '1', status: 'active', due: null, due_time: null, repeat_rule: null, is_focus: true },
+  { id: 'q2', title: 'Morning walk', space_id: '1', status: 'active', due: iso(today), due_time: '09:00', repeat_rule: 'daily' },
+  { id: 'q3', title: 'Reply to Mum about Easter', space_id: '2', status: 'active', due: iso(addDays(today, -3)), due_time: null },
+  { id: 'q4', title: 'Pick up oat milk & bread', space_id: '1', status: 'active', due: iso(today), due_time: null },
+  { id: 'q5', title: 'Review Q2 proposal draft', space_id: '3', status: 'active', due: iso(addDays(today, 2)), due_time: '14:00' },
+  { id: 'q6', title: 'Book dentist appointment', space_id: '1', status: 'completed', completed_at: '2026-03-19T14:22:00Z' },
+  { id: 'q7', title: 'Read chapter 3', space_id: '1', status: 'abandoned', completed_at: '2026-03-18T09:00:00Z' },
+  { id: 'q8', title: 'Call Dad', space_id: '2', status: 'active', due: iso(addDays(today, 1)), due_time: '18:30' },
+];
+
+function App() {
+  const [view, setView] = useState('focus');
+  const [space, setSpace] = useState(null);
+  const [quests, setQuests] = useState(INITIAL_QUESTS);
+  const [toast, setToast] = useState(null);
+
+  useEffect(() => {
+    if (!toast) return;
+    const t = setTimeout(() => setToast(null), 1800);
+    return () => clearTimeout(t);
+  }, [toast]);
+
+  function update(id, patch) {
+    setQuests(qs => qs.map(q => q.id === id ? { ...q, ...patch } : q));
+  }
+  function addQuest(text) {
+    const id = 'q' + Math.random().toString(36).slice(2, 8);
+    setQuests(qs => [...qs, { id, title: text, space_id: space || '1', status: 'active' }]);
+    setToast('Quest added');
+  }
+  function complete(id) { update(id, { status: 'completed', completed_at: new Date().toISOString() }); setToast('Quest completed'); }
+  function abandon(id) { update(id, { status: 'abandoned', completed_at: new Date().toISOString() }); setToast('Quest abandoned'); }
+  function reactivate(id) { update(id, { status: 'active', completed_at: null }); setToast('Reactivated'); }
+
+  const filtered = useMemo(() => space ? quests.filter(q => q.space_id === space) : quests, [quests, space]);
+
+  return (
+    <div className="app-shell">
+      <Nav view={view} setView={setView} space={space} onPickSpace={setSpace} spaces={SPACES} />
+      {view === 'focus' && <FocusView quests={filtered} onComplete={complete} onAbandon={abandon} onToggle={(id, status) => status === 'active' ? complete(id) : reactivate(id)} onAdd={addQuest} space={space}/>}
+      {view === 'history' && <HistoryView quests={filtered} onReactivate={reactivate} />}
+      {view === 'settings' && <SettingsView spaces={SPACES}/>}
+      {toast && <Toast message={toast}/>}
+    </div>
+  );
+}
+
+function FocusView({ quests, onComplete, onAbandon, onToggle, onAdd, space }) {
+  const focus = quests.find(q => q.status === 'active' && q.is_focus);
+  const active = quests.filter(q => q.status === 'active' && !q.is_focus);
+  const byDue = [...active].sort((a,b) => (a.due || '9999') < (b.due || '9999') ? -1 : 1);
+  return (
+    <>
+      <div className="content">
+        {focus ? (
+          <FocusCard quest={focus} onComplete={() => onComplete(focus.id)} onAbandon={() => onAbandon(focus.id)} />
+        ) : (
+          <div className="card" style={{textAlign:'center', padding:'28px 18px'}}>
+            <div className="empty" style={{marginBottom:10}}>No focus set</div>
+            <div style={{fontSize:12, color:'rgba(31,41,55,0.5)'}}>Pick a quest below, or type a new one</div>
+          </div>
+        )}
+
+        {byDue.length > 0 && <div className="section-label">Up next</div>}
+        <ul className="quest-list">
+          {byDue.map(q => (
+            <QuestRow key={q.id} quest={q} onToggle={() => onToggle(q.id, q.status)} onOpen={() => {}} />
+          ))}
+        </ul>
+      </div>
+      <Composer onSubmit={onAdd} placeholder={`Quest for ${space ? SPACES.find(s => s.id === space)?.name : 'Personal'}…`}/>
+    </>
+  );
+}
+
+function HistoryView({ quests, onReactivate }) {
+  const done = quests.filter(q => q.status !== 'active').sort((a,b) => (b.completed_at || '') > (a.completed_at || '') ? 1 : -1);
+  if (done.length === 0) {
+    return <div className="content"><div className="empty">Nothing completed yet.</div></div>;
+  }
+  return (
+    <div className="content">
+      <div className="section-label">History</div>
+      <ul className="quest-list">
+        {done.map(q => (
+          <QuestRow key={q.id} quest={q} onToggle={() => onReactivate(q.id)} onOpen={() => {}} />
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function SettingsView({ spaces }) {
+  return (
+    <div className="content">
+      <SettingsSection title="Spaces">
+        <ul>
+          {spaces.map(s => (
+            <li key={s.id}>
+              <span style={{
+                width:10, height:10, borderRadius:999,
+                background: s.id === '1' ? '#0057B7' : s.id === '2' ? '#FFDD00' : '#8B0000'
+              }}/>
+              <span style={{flex:1, fontWeight:500}}>{s.name}</span>
+              <IconBtn icon="pencil" size="xs" title="Rename"/>
+            </li>
+          ))}
+          <li><span style={{fontSize:14, color:'rgba(31,41,55,0.55)', width:10, textAlign:'center'}}>+</span><span style={{flex:1}}>Add space</span></li>
+        </ul>
+      </SettingsSection>
+
+      <SettingsSection title="Devices">
+        <ul>
+          <li><span className="dot on"/><span style={{flex:1, fontWeight:500}}>Thinkpad · Linux</span><span style={{fontFamily:'JetBrains Mono, monospace', fontSize:11, color:'rgba(31,41,55,0.5)'}}>a1b2c3</span></li>
+          <li><span className="dot off"/><span style={{flex:1, fontWeight:500}}>Pixel 8</span><span style={{fontFamily:'JetBrains Mono, monospace', fontSize:11, color:'rgba(31,41,55,0.5)'}}>d4e5f6</span></li>
+          <li><span style={{fontSize:14, color:'rgba(31,41,55,0.55)', width:10, textAlign:'center'}}>+</span><span style={{flex:1}}>Add device</span></li>
+        </ul>
+      </SettingsSection>
+
+      <SettingsSection title="Sync">
+        <ul>
+          <li><span style={{flex:1, fontWeight:500}}>Last sync</span><span style={{fontFamily:'JetBrains Mono, monospace', fontSize:11, color:'rgba(31,41,55,0.5)'}}>Today, 14:22</span></li>
+        </ul>
+      </SettingsSection>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>

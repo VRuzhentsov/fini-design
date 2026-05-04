@@ -1,0 +1,63 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Menus — mobile action sheet</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<script src="_theme.js" defer></script>
+<style>
+  html,body{margin:0;background:var(--color-base-100);font-family:var(--font-sans);color:var(--fg-1)}
+  .wrap{padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .lbl{font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:var(--fg-4);font-weight:600;grid-column:span 2;text-align:center;margin-bottom:-6px}
+  .phone{background:var(--color-base-300);border-radius:24px;height:440px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;position:relative}
+  .phone::before{content:attr(data-title);position:absolute;top:24px;left:0;right:0;text-align:center;color:var(--fg-4);font-size:11px}
+
+  .scrim{position:absolute;inset:0;background:rgba(0,0,0,0.35);pointer-events:none}
+  :root[data-theme="dark"] .scrim{background:rgba(0,0,0,0.55)}
+
+  .sheet{position:relative;background:var(--color-base-200);border-radius:20px 20px 0 0;padding:8px 0 24px;margin:0 6px 6px;box-shadow:0 -8px 24px rgba(0,0,0,0.15)}
+  .grip{width:36px;height:4px;background:var(--fg-5);border-radius:999px;margin:8px auto 12px;opacity:0.5}
+  .group{background:var(--color-base-100);border-radius:12px;margin:0 10px 10px;overflow:hidden}
+  .group a{display:flex;align-items:center;gap:12px;padding:14px 16px;font-size:15px;color:var(--fg-1);text-decoration:none;border-bottom:1px solid var(--color-border-soft);cursor:pointer}
+  .group a:last-child{border-bottom:0}
+  .group a:active{background:var(--color-base-200)}
+  .group a svg{width:20px;height:20px;stroke:var(--fg-3);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+  .group a.danger{color:var(--color-error)}
+  .group a.danger svg{stroke:var(--color-error)}
+  .dot{width:14px;height:14px;border-radius:999px;flex-shrink:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,0.05)}
+  .cancel{background:var(--color-base-100);border-radius:12px;margin:12px 10px 0;text-align:center;padding:14px 16px;font-size:16px;font-weight:600;color:var(--color-primary);cursor:pointer}
+</style></head><body>
+<div class="wrap">
+  <div class="lbl">iOS-style action sheet · two example contexts · light/dark theme via toggle ↗</div>
+
+  <div class="phone" data-title="Quest · Morning walk">
+    <div class="scrim"></div>
+    <div class="sheet">
+      <div class="grip"></div>
+      <div class="group">
+        <a><svg viewBox="0 0 24 24"><path d="M4.5 12.75l6 6 9-13.5"/></svg>Complete</a>
+        <a><svg viewBox="0 0 24 24"><path d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg>Set as Focus</a>
+        <a><svg viewBox="0 0 24 24"><path d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99"/></svg>Move to space…</a>
+        <a><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>Snooze</a>
+      </div>
+      <div class="group">
+        <a><svg viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg>Abandon</a>
+        <a class="danger"><svg viewBox="0 0 24 24"><path d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0"/></svg>Delete</a>
+      </div>
+      <div class="cancel">Cancel</div>
+    </div>
+  </div>
+
+  <div class="phone" data-title="Switch space">
+    <div class="scrim"></div>
+    <div class="sheet">
+      <div class="grip"></div>
+      <div class="group">
+        <a><span class="dot" style="background:var(--space-color-personal)"></span>Personal</a>
+        <a><span class="dot" style="background:var(--space-color-family)"></span>Family</a>
+        <a><span class="dot" style="background:var(--space-color-work)"></span>Work</a>
+      </div>
+      <div class="group">
+        <a><svg viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg>Clear space filter</a>
+      </div>
+      <div class="cancel">Cancel</div>
+    </div>
+  </div>
+</div>
+</body></html>

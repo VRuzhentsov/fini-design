@@ -1,0 +1,175 @@
+/* ============================================================
+   Fini Design System — colors_and_type.css
+   Canonical tokens. Mirrors DaisyUI Light + custom Space colors.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  /* ---------- Space colors (brand accent) ---------- */
+  --space-color-personal: #0057B7;  /* Ukrainian blue */
+  --space-color-family:   #FFDD00;  /* Ukrainian yellow */
+  --space-color-work:     #8B0000;  /* dark red */
+
+  /* ---------- Neutral surface / content ---------- */
+  /* Approximation of DaisyUI "light" theme */
+  --color-base-100: #ffffff;
+  --color-base-200: #f2f2f2;
+  --color-base-300: #e5e6e6;
+  --color-base-content: #1f2937;     /* near-black */
+  --color-page-bg:   #f6f6f6;        /* App root bg per App.vue */
+  --color-border-soft: rgba(31, 41, 55, 0.1);
+  --color-border-softer: rgba(128, 128, 128, 0.2);
+
+  /* ---------- Semantic (DaisyUI) ---------- */
+  --color-primary: #605dff;          /* indigo */
+  --color-primary-content: #ffffff;
+  --color-success: #00b86b;
+  --color-success-content: #003d24;
+  --color-warning: #f2b70d;
+  --color-warning-content: #3a2a00;
+  --color-error:   #e4004b;
+  --color-error-content: #ffffff;
+  --color-info:    #0091ff;
+
+  /* ---------- Foreground opacity scale (in use) ---------- */
+  --fg-1: rgba(31, 41, 55, 1.00);    /* headings */
+  --fg-2: rgba(31, 41, 55, 0.70);    /* section labels */
+  --fg-3: rgba(31, 41, 55, 0.60);    /* body meta */
+  --fg-4: rgba(31, 41, 55, 0.50);    /* empty-state hint */
+  --fg-5: rgba(31, 41, 55, 0.40);    /* empty state */
+  --fg-6: rgba(31, 41, 55, 0.25);    /* disabled */
+
+  /* ---------- Type ---------- */
+  --font-sans: 'Inter', Avenir, Helvetica, Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --fs-xs: 12px;
+  --fs-sm: 14px;
+  --fs-base: 16px;
+  --fs-lg: 18px;
+  --fs-xl: 20px;
+  --fs-2xl: 24px;
+
+  --lh-tight: 1.2;
+  --lh-normal: 1.5;
+  --lh-relaxed: 1.625;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* ---------- Radii ---------- */
+  --radius-sm: 2px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-full: 9999px;
+
+  /* ---------- Spacing ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+
+  /* ---------- Shadows ---------- */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 10px 24px rgba(0, 0, 0, 0.12);
+
+  /* ---------- Motion ---------- */
+  --ease-default: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-quick: 120ms;
+  --dur-normal: 150ms;
+}
+
+/* ---------- Dark mode ---------- */
+/* Auto via system preference */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-base-100: #2a2a2a;
+    --color-base-200: #232323;
+    --color-base-300: #1b1b1b;
+    --color-base-content: #f6f6f6;
+    --color-page-bg:   #2f2f2f;
+    --color-border-soft: rgba(246, 246, 246, 0.1);
+    --color-border-softer: rgba(246, 246, 246, 0.12);
+    --fg-1: rgba(246, 246, 246, 1.00);
+    --fg-2: rgba(246, 246, 246, 0.70);
+    --fg-3: rgba(246, 246, 246, 0.60);
+    --fg-4: rgba(246, 246, 246, 0.50);
+    --fg-5: rgba(246, 246, 246, 0.40);
+    --fg-6: rgba(246, 246, 246, 0.25);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 10px 24px rgba(0, 0, 0, 0.5);
+  }
+}
+/* Manual override via [data-theme="dark"] on <html> */
+:root[data-theme="dark"] {
+  --color-base-100: #2a2a2a;
+  --color-base-200: #232323;
+  --color-base-300: #1b1b1b;
+  --color-base-content: #f6f6f6;
+  --color-page-bg:   #2f2f2f;
+  --color-border-soft: rgba(246, 246, 246, 0.1);
+  --color-border-softer: rgba(246, 246, 246, 0.12);
+  --fg-1: rgba(246, 246, 246, 1.00);
+  --fg-2: rgba(246, 246, 246, 0.70);
+  --fg-3: rgba(246, 246, 246, 0.60);
+  --fg-4: rgba(246, 246, 246, 0.50);
+  --fg-5: rgba(246, 246, 246, 0.40);
+  --fg-6: rgba(246, 246, 246, 0.25);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 10px 24px rgba(0, 0, 0, 0.5);
+}
+
+/* ============================================================
+   Semantic element defaults
+   ============================================================ */
+
+html, body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  line-height: var(--lh-normal);
+  font-weight: var(--fw-regular);
+  color: var(--color-base-content);
+  background: var(--color-page-bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, .h1 { font-size: var(--fs-2xl); font-weight: var(--fw-semibold); line-height: var(--lh-tight); letter-spacing: -0.01em; }
+h2, .h2 { font-size: var(--fs-xl);  font-weight: var(--fw-semibold); line-height: var(--lh-tight); }
+h3, .h3 { font-size: var(--fs-lg);  font-weight: var(--fw-semibold); line-height: var(--lh-tight); }
+
+.section-label {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.7;
+}
+
+p, .body { font-size: var(--fs-base); line-height: var(--lh-normal); }
+.body-sm { font-size: var(--fs-sm); line-height: var(--lh-normal); }
+.meta    { font-size: var(--fs-xs); line-height: var(--lh-normal); opacity: 0.6; }
+code, .mono { font-family: var(--font-mono); font-size: var(--fs-xs); }
+
+a { color: inherit; }
+
+/* ============================================================
+   Space color utilities (mirrors src/style.css)
+   ============================================================ */
+
+.space-color-personal { color: var(--space-color-personal); }
+.space-color-family   { color: var(--space-color-family); }
+.space-color-work     { color: var(--space-color-work); }
+
+.badge.space-color-personal { background-color: var(--space-color-personal); border-color: var(--space-color-personal); color: #fff; }
+.badge.space-color-family   { background-color: var(--space-color-family); border-color: var(--space-color-family); color: #1a1a1a; }
+.badge.space-color-work     { background-color: var(--space-color-work); border-color: var(--space-color-work); color: #fff; }

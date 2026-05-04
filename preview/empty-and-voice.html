@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Voice</title>
+<link rel="stylesheet" href="../colors_and_type.css"><style>
+  html,body{margin:0;background:#fff;font-family:var(--font-sans);color:var(--fg-1)}
+  .wrap{padding:20px;display:flex;flex-direction:column;gap:10px}
+  .voice{font-size:14px;color:var(--fg-3);padding:10px 14px;background:#fff;border-top:1px solid var(--color-border-soft);border-bottom:1px solid var(--color-border-soft)}
+  .empty{font-size:14px;color:var(--fg-5)}
+  .lbl{font-family:var(--font-mono);font-size:10px;color:var(--fg-4);text-transform:uppercase;letter-spacing:0.08em}
+</style><script src="_theme.js" defer></script></head><body>
+<div class="wrap">
+  <div>
+    <div class="lbl">Empty state · opacity-40</div>
+    <div class="empty" style="margin-top:4px">No active quest</div>
+  </div>
+  <div>
+    <div class="lbl">Voice transcript · fade-in</div>
+    <div class="voice" style="margin-top:4px">Pick up milk and oat bread on the way home…</div>
+  </div>
+  <div>
+    <div class="lbl">Listening…</div>
+    <div class="voice" style="margin-top:4px;opacity:0.5">Listening…</div>
+  </div>
+</div>
+</body></html>

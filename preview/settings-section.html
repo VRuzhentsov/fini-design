@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Settings section</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<script src="_theme.js" defer></script>
+<style>
+  html,body{margin:0;background:var(--color-page-bg);font-family:var(--font-sans);color:var(--fg-1)}
+  .wrap{padding:16px;max-width:520px;display:flex;flex-direction:column;gap:12px}
+  .sect{background:var(--color-base-200);border-radius:12px;padding:12px}
+  h2{margin:0 0 10px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--fg-2)}
+  ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+  li{display:flex;align-items:center;gap:10px;background:var(--color-base-100);border-radius:8px;padding:8px 12px;font-size:13px;color:var(--fg-1)}
+  .dot{width:10px;height:10px;border-radius:999px;background:var(--color-success)}
+  .dot.off{background:var(--fg-5)}
+  .f{flex:1;font-weight:500}
+  .mono{font-family:var(--font-mono);font-size:11px;color:var(--fg-3)}
+  .chev{color:var(--fg-4);font-size:14px;line-height:1}
+  .add{font-size:15px;color:var(--fg-3);width:10px;text-align:center;line-height:1}
+</style></head><body>
+<div class="wrap">
+  <section class="sect">
+    <h2>Devices</h2>
+    <ul>
+      <li><span class="dot"></span><span class="f">Thinkpad · Linux</span><span class="mono">a1b2c3</span><span class="chev">›</span></li>
+      <li><span class="dot off"></span><span class="f">Pixel 8</span><span class="mono">d4e5f6</span><span class="chev">›</span></li>
+      <li><span class="add">+</span><span class="f">Add device</span><span class="chev">›</span></li>
+    </ul>
+  </section>
+  <section class="sect">
+    <h2>Sync</h2>
+    <ul>
+      <li><span class="f">Last sync</span><span class="mono">Today, 14:22</span></li>
+      <li><span class="f">Last sync · Thinkpad</span><span class="mono">Today, 14:22</span></li>
+      <li><span class="f">Last sync · Pixel 8</span><span class="mono">Yesterday, 18:04</span></li>
+      <li><span class="f">Next scheduled</span><span class="mono">Today, 15:00</span></li>
+      <li><span class="f">Sync on change</span><span class="mono" style="color:var(--fg-2)">On</span><span class="chev">›</span></li>
+    </ul>
+  </section>
+</div>
+</body></html>

@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8"><title>QuestEditor — shared component</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="_quest-editor.css">
+<link rel="stylesheet" href="_reminder.css">
+<script src="_theme.js" defer></script>
+<style>
+  html,body{margin:0;background:var(--color-page-bg);font-family:var(--font-sans);color:var(--fg-1)}
+  .wrap{padding:24px 20px;max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+  .lbl{font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:var(--fg-4);font-weight:600}
+  .spec{background:var(--color-base-200);border-radius:10px;padding:12px 14px;font-size:12px;color:var(--fg-3);line-height:1.6}
+  .spec b{color:var(--fg-1)}
+  .spec code{font-family:var(--font-mono);font-size:11px;background:var(--color-base-100);padding:1px 5px;border-radius:3px;color:var(--fg-2)}
+</style></head><body>
+<div class="wrap">
+  <div class="lbl">QuestEditor · shared editor — click "Date" to open Reminder</div>
+  <div id="qe-host"></div>
+  <div class="spec">Single shared component used by <b>active quest card</b> (when expanded) and <b>QuestListItem</b> (when expanded). Layout: title row [☐ title 📌 ⌃] · description · footer [📅 Date | 📎 🏷 🚩 ⏰ ⏱ ⋮]. Clicking <b>Date</b> opens the <b>Reminder</b> popover (calendar + time + repeat). All colors are tokens; toggle the theme to verify.</div>
+</div>
+<script>
+Promise.all([
+  fetch('_quest-editor.html').then(r=>r.text()),
+  fetch('_reminder.html').then(r=>r.text())
+]).then(([qe, rem]) => {
+  const host = document.getElementById('qe-host');
+  host.innerHTML = qe;
+  // wire date button to toggle reminder
+  const card = host.querySelector('.qe');
+  const dateBtn = card.querySelector('[data-open-reminder]');
+  let open = false, popover = null;
+  dateBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (open) { popover.remove(); popover = null; open = false; return; }
+    const tmp = document.createElement('div');
+    tmp.innerHTML = rem;
+    popover = tmp.querySelector('.rem');
+    card.appendChild(popover);
+    open = true;
+  });
+  document.addEventListener('click', (e) => {
+    if (open && popover && !popover.contains(e.target) && e.target !== dateBtn && !dateBtn.contains(e.target)) {
+      popover.remove(); popover = null; open = false;
+    }
+  });
+});
+</script>
+</body></html>

@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Form</title>
+<link rel="stylesheet" href="../colors_and_type.css"><style>
+  html,body{margin:0;background:#f6f6f6;font-family:var(--font-sans);color:var(--fg-1)}
+  .wrap{padding:20px;display:flex;flex-direction:column;gap:14px;max-width:420px;margin:0 auto}
+  .row{display:flex;gap:8px;align-items:center}
+  input[type=text]{flex:1;font:400 13px/1 var(--font-sans);padding:9px 12px;border:1px solid var(--color-border-soft);border-radius:8px;outline:none;background:#fff;min-width:0}
+  input[type=text]:focus{border-color:#605dff}
+  .btn{font:500 12px/1 var(--font-sans);border:0;border-radius:6px;padding:0 14px;cursor:pointer;height:34px;flex-shrink:0}
+  .primary{background:#605dff;color:#fff}
+  .ghost{background:transparent;color:var(--fg-1)}
+  .label{font-size:12px;font-weight:500;color:var(--fg-2);margin-bottom:4px}
+</style><script src="_theme.js" defer></script></head><body>
+<div class="wrap">
+  <div>
+    <div class="label">Space name</div>
+    <div class="row">
+      <input type="text" value="Side projects"/>
+      <button class="btn ghost">Cancel</button>
+      <button class="btn primary">Save</button>
+    </div>
+  </div>
+  <div>
+    <div class="label">Add space</div>
+    <div class="row">
+      <input type="text" placeholder="New space name"/>
+      <button class="btn primary">Add</button>
+    </div>
+  </div>
+</div>
+</body></html>

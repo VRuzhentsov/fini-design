@@ -1,0 +1,120 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Space colors</title>
+<link rel="stylesheet" href="../colors_and_type.css"><style>
+  html,body{margin:0;background:#fff;font-family:var(--font-sans);color:var(--fg-1)}
+  .wrap{padding:20px;display:flex;flex-direction:column;gap:18px}
+  .lead{font-size:13px;color:var(--fg-3);line-height:1.5}
+  .lead b{color:var(--fg-1);font-weight:600}
+
+  .lbl{font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:var(--fg-4);font-weight:600;margin-bottom:8px}
+
+  /* Current defaults */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .sw{border-radius:12px;padding:12px;color:#fff;min-height:80px;display:flex;flex-direction:column;justify-content:space-between}
+  .sw .nm{font-size:12px;font-weight:600}
+  .sw .hex{font-family:var(--font-mono);font-size:11px;opacity:0.9}
+  .sw.personal{background:#0057B7} .sw.family{background:#FFDD00;color:#1a1a1a} .sw.work{background:#8B0000}
+
+  /* Palette groups (glass-inspired translucent/frosted families) */
+  .palette{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+  .chip{aspect-ratio:1;border-radius:10px;position:relative;border:1px solid rgba(0,0,0,0.05);box-shadow:inset 0 1px 0 rgba(255,255,255,0.35)}
+  .palette .nm{grid-column:span 8;font-size:12px;font-weight:600;color:var(--fg-2);margin-top:2px}
+  .palette .meta{grid-column:span 8;font-size:11px;color:var(--fg-4);margin-bottom:4px;line-height:1.4}
+
+  /* Picker mock */
+  .picker-demo{background:#f2f2f2;border-radius:12px;padding:14px}
+  .picker-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .swatch-sel{width:34px;height:34px;border-radius:10px;background:#0057B7;box-shadow:inset 0 1px 0 rgba(255,255,255,0.3),0 0 0 2px #fff,0 0 0 4px #605dff}
+  .sp-input{flex:1;background:#fff;border:1px solid rgba(31,41,55,0.12);border-radius:8px;padding:8px 12px;font-size:13px;font-weight:500}
+  .swatches{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+  .sc{aspect-ratio:1;border-radius:8px;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,0.3)}
+  .sc.active{outline:2px solid #fff;box-shadow:0 0 0 4px #605dff,inset 0 1px 0 rgba(255,255,255,0.3)}
+
+  .note{font-size:12px;color:var(--fg-4);line-height:1.5;padding:10px 12px;background:#faf7ed;border-left:2px solid #e8d56a;border-radius:4px}
+</style><script src="_theme.js" defer></script></head><body>
+<div class="wrap">
+  <div class="lead">Each <b>Space</b> owns one brand color. Three defaults ship today (Personal/Family/Work). Proposing: users can <b>create custom spaces</b> and pick from a curated palette — glass-inspired frosted hues that stay legible as row badges and chip tints.</div>
+
+  <div>
+    <div class="lbl">Current defaults · three slots</div>
+    <div class="grid3">
+      <div class="sw personal"><div class="nm">Personal</div><div class="hex">#0057B7</div></div>
+      <div class="sw family"><div class="nm">Family</div><div class="hex">#FFDD00</div></div>
+      <div class="sw work"><div class="nm">Work</div><div class="hex">#8B0000</div></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="lbl">Proposed palettes · glass-inspired (frosted, low-chroma)</div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="palette">
+        <div class="meta"><b style="color:var(--fg-2)">Frost</b> · cool glass tints, 70% sat, soft saturation</div>
+        <div class="chip" style="background:#A8D5E2"></div>
+        <div class="chip" style="background:#7FB5C9"></div>
+        <div class="chip" style="background:#5E8CA8"></div>
+        <div class="chip" style="background:#3C5F78"></div>
+        <div class="chip" style="background:#D4D9DE"></div>
+        <div class="chip" style="background:#B8C5CC"></div>
+        <div class="chip" style="background:#93A8B2"></div>
+        <div class="chip" style="background:#6B8390"></div>
+      </div>
+      <div class="palette">
+        <div class="meta"><b style="color:var(--fg-2)">Sea glass</b> · green-to-teal spectrum</div>
+        <div class="chip" style="background:#C9E4DD"></div>
+        <div class="chip" style="background:#9DCDC3"></div>
+        <div class="chip" style="background:#6FB0A4"></div>
+        <div class="chip" style="background:#4A8A82"></div>
+        <div class="chip" style="background:#D3E8C9"></div>
+        <div class="chip" style="background:#A8CFA0"></div>
+        <div class="chip" style="background:#7AAE75"></div>
+        <div class="chip" style="background:#4F8050"></div>
+      </div>
+      <div class="palette">
+        <div class="meta"><b style="color:var(--fg-2)">Warm glass</b> · amber/rose frosted</div>
+        <div class="chip" style="background:#F5DAC7"></div>
+        <div class="chip" style="background:#E8B79A"></div>
+        <div class="chip" style="background:#CF8E6E"></div>
+        <div class="chip" style="background:#A06248"></div>
+        <div class="chip" style="background:#F2CED3"></div>
+        <div class="chip" style="background:#DBA0AC"></div>
+        <div class="chip" style="background:#B76E81"></div>
+        <div class="chip" style="background:#864858"></div>
+      </div>
+      <div class="palette">
+        <div class="meta"><b style="color:var(--fg-2)">Dusk</b> · violet/indigo gradient stops</div>
+        <div class="chip" style="background:#D8D4EA"></div>
+        <div class="chip" style="background:#B0A8D4"></div>
+        <div class="chip" style="background:#857AB8"></div>
+        <div class="chip" style="background:#5C5191"></div>
+        <div class="chip" style="background:#E4D0E8"></div>
+        <div class="chip" style="background:#C09CC9"></div>
+        <div class="chip" style="background:#946BA3"></div>
+        <div class="chip" style="background:#6A4576"></div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="lbl">Picker — in-app custom space</div>
+    <div class="picker-demo">
+      <div class="picker-row">
+        <div class="swatch-sel"></div>
+        <input class="sp-input" value="Side projects" readonly/>
+      </div>
+      <div class="swatches">
+        <div class="sc" style="background:#0057B7"></div>
+        <div class="sc active" style="background:#7FB5C9"></div>
+        <div class="sc" style="background:#6FB0A4"></div>
+        <div class="sc" style="background:#7AAE75"></div>
+        <div class="sc" style="background:#FFDD00"></div>
+        <div class="sc" style="background:#CF8E6E"></div>
+        <div class="sc" style="background:#B76E81"></div>
+        <div class="sc" style="background:#8B0000"></div>
+        <div class="sc" style="background:#946BA3"></div>
+        <div class="sc" style="background:#3C5F78"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note"><b>Open questions:</b> (1) Lock to curated palette or allow full hex entry? (2) How do custom colors map onto existing CSS tokens (generate <code>--space-color-&lt;slug&gt;</code> at runtime)? (3) Contrast guardrails for very light picks like Family-yellow?</div>
+</div>
+</body></html>

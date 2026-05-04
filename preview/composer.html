@@ -1,0 +1,55 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Composer</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<script src="_theme.js" defer></script>
+<style>
+  html,body{margin:0;background:var(--color-base-100);font-family:var(--font-sans);color:var(--fg-1)}
+  .wrap{padding:20px;display:flex;flex-direction:column;gap:16px}
+  .lbl{font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:var(--fg-4);font-weight:600}
+
+  .composer{background:var(--color-base-200);border:1px solid var(--color-border-soft);border-radius:14px;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 14px}
+  .composer textarea{flex:1;border:0;background:transparent;resize:none;outline:none;font:400 15px/1.45 var(--font-sans);color:var(--fg-1);padding:8px 0;min-height:24px;max-height:calc(1.45em * 5);overflow-y:auto;caret-color:var(--color-primary)}
+  .composer textarea::placeholder{color:var(--fg-4)}
+
+  .sq{width:38px;height:38px;border-radius:999px;border:0;background:transparent;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--fg-3);flex-shrink:0;align-self:center}
+  .sq:hover{background:var(--color-base-300);color:var(--fg-3)}
+  .sq svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .sq.send{background:var(--color-primary);color:var(--color-primary-content)}
+  .sq.send:hover{filter:brightness(0.92);color:var(--color-primary-content)}
+
+  .note{font-size:11px;color:var(--fg-4);line-height:1.55;background:var(--color-base-200);border-radius:var(--radius-xl);padding:10px 14px}
+  .note code{font-family:var(--font-mono);font-size:10.5px;color:var(--fg-2)}
+</style></head><body>
+<div class="wrap">
+  <div>
+    <div class="lbl">Empty — mic visible</div>
+    <div class="composer" style="margin-top:6px">
+      <textarea rows="1" placeholder="Write a message…"></textarea>
+      <button class="sq" aria-label="Attach"><svg viewBox="0 0 24 24"><path d="M18.375 12.739l-7.693 7.693a4.5 4.5 0 0 1-6.364-6.364l10.94-10.94A3 3 0 1 1 19.5 7.372L8.552 18.32m.009-.01l-.01.01m5.699-9.941l-7.81 7.81a1.5 1.5 0 0 0 2.112 2.13"/></svg></button>
+      <button class="sq" aria-label="Mic"><svg viewBox="0 0 24 24"><path d="M12 18.75a6 6 0 0 0 6-6v-1.5m-6 7.5a6 6 0 0 1-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 0 1-3-3V4.5a3 3 0 1 1 6 0v8.25a3 3 0 0 1-3 3z"/></svg></button>
+    </div>
+  </div>
+  <div>
+    <div class="lbl">Multiline — up to 5 rows then scroll</div>
+    <div class="composer" style="margin-top:6px">
+      <textarea rows="5">Pick up oat milk on the way home
+Reply to Mum about Easter weekend
+Schedule dentist for next Tuesday
+Prep notes for Q2 review meeting
+Follow up with Sam on the proposal</textarea>
+      <button class="sq" aria-label="Attach"><svg viewBox="0 0 24 24"><path d="M18.375 12.739l-7.693 7.693a4.5 4.5 0 0 1-6.364-6.364l10.94-10.94A3 3 0 1 1 19.5 7.372L8.552 18.32m.009-.01l-.01.01m5.699-9.941l-7.81 7.81a1.5 1.5 0 0 0 2.112 2.13"/></svg></button>
+      <button class="sq send" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M6 12L3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12zm0 0h7.5"/></svg></button>
+    </div>
+  </div>
+  <div>
+    <div class="lbl">With short text — send swaps in</div>
+    <div class="composer" style="margin-top:6px">
+      <textarea rows="1">Pick up oat milk on the way home</textarea>
+      <button class="sq" aria-label="Attach"><svg viewBox="0 0 24 24"><path d="M18.375 12.739l-7.693 7.693a4.5 4.5 0 0 1-6.364-6.364l10.94-10.94A3 3 0 1 1 19.5 7.372L8.552 18.32m.009-.01l-.01.01m5.699-9.941l-7.81 7.81a1.5 1.5 0 0 0 2.112 2.13"/></svg></button>
+      <button class="sq send" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M6 12L3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12zm0 0h7.5"/></svg></button>
+    </div>
+  </div>
+  <div class="note">
+    All colors are tokens. Text uses <code>--fg-1</code>, placeholder <code>--fg-4</code>, bar bg <code>--color-base-200</code>, send button <code>--color-primary</code>. Toggle the theme switch (top-right) — text auto-flips on dark.
+  </div>
+</div>
+</body></html>

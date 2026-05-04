@@ -1,0 +1,79 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Top nav</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<script src="_theme.js" defer></script>
+<style>
+  html,body{margin:0;background:var(--color-page-bg);font-family:var(--font-sans);color:var(--fg-1)}
+  .wrap{padding:16px;display:flex;flex-direction:column;gap:14px;max-width:560px;margin:0 auto}
+  .lbl{font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:var(--fg-4);font-weight:600}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--color-base-100);border-radius:12px;border:1px solid var(--color-border-soft)}
+
+  /* Tabs */
+  .tabs{display:inline-flex;background:var(--color-base-200);border-radius:10px;padding:3px}
+  .tabs a{font-size:13px;font-weight:500;padding:6px 12px;border-radius:8px;color:var(--fg-3);text-decoration:none;cursor:pointer}
+  .tabs a.active{background:var(--color-base-100);color:var(--fg-1);box-shadow:0 1px 2px rgba(0,0,0,0.06)}
+  :root[data-theme="dark"] .tabs a.active{box-shadow:0 1px 2px rgba(0,0,0,0.4)}
+
+  /* Space chip — split into [label ▾ | ×] so both affordances are visible */
+  .space-chip{display:inline-flex;align-items:stretch;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:0.01em;overflow:hidden;background:var(--space-color-personal);color:#fff}
+  .space-chip.family{background:var(--space-color-family);color:#1a1a1a}
+  .space-chip.work{background:var(--space-color-work);color:#fff}
+  .space-chip button{font:inherit;color:inherit;border:0;background:transparent;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:0}
+  .space-chip svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+  .space-chip .open{padding:5px 10px 5px 12px}
+  .space-chip .open:hover{background:rgba(255,255,255,0.14)}
+  .space-chip.family .open:hover{background:rgba(0,0,0,0.10)}
+  .space-chip .sep{width:1px;background:rgba(255,255,255,0.32);align-self:stretch;margin:5px 0}
+  .space-chip.family .sep{background:rgba(0,0,0,0.22)}
+  .space-chip .clear{padding:0 10px}
+  .space-chip .clear:hover{background:rgba(255,255,255,0.14)}
+  .space-chip.family .clear:hover{background:rgba(0,0,0,0.10)}
+
+  .picker{font-size:13px;font-weight:500;padding:6px 10px;border-radius:8px;background:transparent;color:var(--fg-3);border:1px dashed var(--color-border-softer);cursor:pointer}
+
+  .note{font-size:11px;color:var(--fg-4);line-height:1.55}
+  .note code{font-family:var(--font-mono);font-size:10.5px;color:var(--fg-2)}
+</style></head><body>
+<div class="wrap">
+  <div>
+    <div class="lbl">Personal active · two-zone chip: [name + ▾] opens picker, [×] clears</div>
+    <div class="nav" style="margin-top:6px">
+      <div class="tabs"><a class="active">Focus</a><a>History</a><a>Settings</a></div>
+      <div class="space-chip" role="group" aria-label="Active space">
+        <button class="open" title="Switch space">Personal<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+        <span class="sep"></span>
+        <button class="clear" aria-label="Clear space filter"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="lbl">No space selected · dashed picker invites tap to filter</div>
+    <div class="nav" style="margin-top:6px">
+      <div class="tabs"><a>Focus</a><a class="active">History</a><a>Settings</a></div>
+      <button class="picker">All spaces ▾</button>
+    </div>
+  </div>
+  <div>
+    <div class="lbl">Family active · same two-zone affordance, family color token</div>
+    <div class="nav" style="margin-top:6px">
+      <div class="tabs"><a>Focus</a><a>History</a><a class="active">Settings</a></div>
+      <div class="space-chip family" role="group" aria-label="Active space">
+        <button class="open" title="Switch space">Family<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+        <span class="sep"></span>
+        <button class="clear" aria-label="Clear space filter"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="lbl">Work active</div>
+    <div class="nav" style="margin-top:6px">
+      <div class="tabs"><a class="active">Focus</a><a>History</a><a>Settings</a></div>
+      <div class="space-chip work" role="group" aria-label="Active space">
+        <button class="open" title="Switch space">Work<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+        <span class="sep"></span>
+        <button class="clear" aria-label="Clear space filter"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <div class="note">The chip is split into two tap targets divided by a faint <code>sep</code>. Left: <b>name + ▾</b> opens the space picker. Right: <b>×</b> clears the filter and reverts to "All spaces". Both halves get an inline hover wash so the split is felt, not just seen.</div>
+</div>
+</body></html>

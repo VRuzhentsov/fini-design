@@ -1,0 +1,42 @@
+<!-- Shared QuestEditor markup: title row · description · footer (Date | icons + kebab) -->
+<div class="qe" data-quest-editor>
+  <div class="qe-titlerow">
+    <button class="qe-check" aria-label="Mark complete"></button>
+    <input class="qe-title" type="text" value="Task in the future tomorrow" />
+    <button class="qe-iconbtn pinned" aria-label="Pin">
+      <svg viewBox="0 0 24 24"><path d="M12 2v8l3 4v3H9v-3l3-4V2zM9 17h6M12 17v5"/></svg>
+    </button>
+    <button class="qe-iconbtn" aria-label="Collapse">
+      <svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>
+    </button>
+  </div>
+
+  <textarea class="qe-desc" placeholder="Description" rows="2"></textarea>
+
+  <div class="qe-foot">
+    <button class="qe-date" data-open-reminder>
+      <svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M9 4v4M15 4v4M4 11h16"/></svg>
+      Date
+    </button>
+    <div class="qe-actions">
+      <button class="qe-iconbtn" aria-label="Attach">
+        <svg viewBox="0 0 24 24"><path d="M18.375 12.739l-7.693 7.693a4.5 4.5 0 0 1-6.364-6.364l10.94-10.94A3 3 0 1 1 19.5 7.372L8.552 18.32"/></svg>
+      </button>
+      <button class="qe-iconbtn" aria-label="Tag">
+        <svg viewBox="0 0 24 24"><path d="M9.568 3H5.25A2.25 2.25 0 0 0 3 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 0 0 5.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 0 0 9.568 3z"/><circle cx="7" cy="7" r="0.6" fill="currentColor"/></svg>
+      </button>
+      <button class="qe-iconbtn" aria-label="Priority">
+        <svg viewBox="0 0 24 24"><path d="M4 21V4m0 0h11l-2 4 2 4H4"/></svg>
+      </button>
+      <button class="qe-iconbtn" aria-label="Reminder">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      </button>
+      <button class="qe-iconbtn" aria-label="Repeat">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/><path d="M21 6l-3 3-3-3" stroke-opacity="0"/></svg>
+      </button>
+      <button class="qe-iconbtn" aria-label="More">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="6" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="12" cy="18" r="1.2" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
