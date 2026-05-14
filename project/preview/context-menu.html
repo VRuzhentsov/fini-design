@@ -2,10 +2,18 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<title>Context menu — responsive side sheet</title>
+<title>Context menu — responsive side sheet + polish pass</title>
 <link rel="stylesheet" href="../colors_and_type.css"/>
 <script src="_theme.js" defer></script>
 <style>
+  /* ============================================================
+     Page chrome. Spec card, not production CSS.
+     The .menu / .menu a styles below are lifted verbatim from
+     ui_kits/app/kit.css — the actual component the app ships.
+     New polish additions are added with .menu modifier classes
+     (.menu--danger-row :hover, .menu--accordion, .menu--sheet)
+     so engineers can see exactly which lines extend production.
+     ============================================================ */
   html,body{margin:0;background:var(--color-page-bg);font-family:var(--font-sans);color:var(--fg-1)}
   .page{max-width:1120px;margin:0 auto;padding:28px 24px 64px;display:flex;flex-direction:column;gap:24px}
 
@@ -13,29 +21,47 @@
   .hd{display:flex;flex-direction:column;gap:6px}
   .hd .eyebrow{font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--fg-4)}
   .hd h1{margin:0;font-size:24px;font-weight:600;letter-spacing:-0.01em}
-  .hd .sub{color:var(--fg-3);font-size:14px;max-width:64ch;text-wrap:pretty}
+  .hd .sub{color:var(--fg-3);font-size:14px;max-width:64ch;text-wrap:pretty;line-height:1.55}
 
-  /* a "card" matches the section pattern */
+  /* card matches existing pattern (bg-base-200 container) */
   .card{background:var(--color-base-200);border-radius:12px;padding:16px}
-  .card > .head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px;gap:12px}
+  .card > .head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px;gap:12px;flex-wrap:wrap}
   .card > .head h2{margin:0;font-size:14px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;opacity:0.7}
-  .card > .head .note{color:var(--fg-3);font-size:13px;text-wrap:pretty}
+  .card > .head .note{color:var(--fg-3);font-size:13px;text-wrap:pretty;max-width:62ch;line-height:1.5}
 
   .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  @media (max-width:880px){.grid-2,.grid-3{grid-template-columns:1fr}}
 
   /* tokens row */
   .tokens{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  @media (max-width:760px){.tokens{grid-template-columns:repeat(2,1fr)}}
   .tok{background:var(--color-base-100);border-radius:8px;padding:12px}
   .tok .k{font-family:var(--font-mono);font-size:12px;color:var(--fg-3)}
   .tok .v{font-size:14px;font-weight:600;margin-top:4px}
   .tok .v small{font-weight:400;color:var(--fg-3);margin-left:6px;font-family:var(--font-mono)}
 
+  /* rules grid */
+  .rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  @media (max-width:760px){.rules{grid-template-columns:1fr}}
+  .rule{background:var(--color-base-100);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+  .rule .k{font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--fg-3)}
+  .rule .v{font-size:13px;color:var(--fg-1);text-wrap:pretty;line-height:1.5}
+  .rule .v code{font-family:var(--font-mono);font-size:12px;background:var(--color-base-200);border-radius:4px;padding:1px 5px}
+
   /* generic stage */
   .stage-wrap{background:var(--color-base-100);border-radius:8px;padding:12px}
-  .stage-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:12px;color:var(--fg-3);font-family:var(--font-mono)}
+  .stage-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:12px;color:var(--fg-3);font-family:var(--font-mono);gap:10px;flex-wrap:wrap}
   .stage-meta .pill{background:var(--color-base-200);border-radius:999px;padding:2px 8px;color:var(--fg-2)}
   .stage{position:relative;background:var(--color-page-bg);border:1px dashed var(--color-border-soft);border-radius:6px;overflow:hidden}
+  .caption{font-size:12px;color:var(--fg-3);margin-top:8px;font-family:var(--font-mono);line-height:1.5;text-wrap:pretty}
+  .caption code{font-family:var(--font-mono);background:var(--color-base-200);border-radius:3px;padding:1px 4px}
+
+  /* status chips */
+  .status{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--fg-2);background:var(--color-base-100);border:1px solid var(--color-border-soft);border-radius:999px;padding:3px 8px;font-family:var(--font-mono)}
+  .status.warn{color:var(--color-warning-content);background:#fef4d6;border-color:#f4dfa3}
+  :root[data-theme="dark"] .status.warn{background:#3a2a00;border-color:#7a5b14;color:#f5d585}
+  .status.new{background:var(--color-base-content);color:var(--color-page-bg);border-color:transparent}
 
   /* App-window chrome inside the stage */
   .appwin{position:absolute;background:var(--color-base-100);border:1px solid var(--color-border-soft);border-radius:6px;display:flex;flex-direction:column;overflow:hidden;box-shadow:var(--shadow-sm)}
@@ -53,35 +79,10 @@
   .anchor.elem{border-style:dashed}
   .anchor-label{position:absolute;font-size:10px;font-family:var(--font-mono);color:var(--color-primary);background:var(--color-base-100);border:1px solid var(--color-primary);border-radius:4px;padding:1px 5px;transform:translate(-50%,calc(-100% - 8px));white-space:nowrap;z-index:10}
 
-  /* the floating context menu */
-  .ctx{position:absolute;background:var(--color-base-100);border:1px solid var(--color-border-soft);border-radius:12px;box-shadow:var(--shadow-lg);padding:6px;display:flex;flex-direction:column;gap:1px;z-index:8}
-  .ctx .item{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;font-size:12px;color:var(--fg-1);cursor:default;line-height:1}
-  .ctx .item .ico{width:14px;height:14px;color:var(--fg-3);flex:0 0 auto}
-  .ctx .item .ico svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block}
-  .ctx .item .lab{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .ctx .item .chev{color:var(--fg-4);font-size:13px;line-height:1}
-  .ctx .item.hot{background:var(--color-base-200)}
-  .ctx .item.danger{color:var(--color-error)}
-  .ctx .item.danger .ico{color:var(--color-error)}
-  .ctx .sep{height:1px;background:var(--color-border-soft);margin:5px 4px}
-  .ctx .head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px 8px;border-bottom:1px solid var(--color-border-soft);margin:-2px -2px 4px}
-  .ctx .head .ttl{font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--fg-2)}
-  .ctx .head .back{font-size:11px;color:var(--fg-3);display:inline-flex;align-items:center;gap:4px}
-
-  /* tether arrow */
-  .tether{position:absolute;border-top:1.5px dashed var(--color-primary);opacity:0.55;pointer-events:none;z-index:7;height:0}
-  .tether::after{content:"";position:absolute;right:-1px;top:-3.5px;width:0;height:0;border-left:6px solid var(--color-primary);border-top:3.5px solid transparent;border-bottom:3.5px solid transparent;opacity:0.8}
-
-  /* width-bracket measurement */
-  .bracket{position:absolute;border-top:1px solid var(--fg-4);height:8px;border-left:1px solid var(--fg-4);border-right:1px solid var(--fg-4);z-index:11}
-  .bracket .num{position:absolute;left:50%;top:-18px;transform:translateX(-50%);font-family:var(--font-mono);font-size:10px;color:var(--fg-2);background:var(--color-base-100);padding:0 4px;border-radius:3px;border:1px solid var(--color-border-soft);white-space:nowrap}
-
   /* divider hint for second-half submenu */
   .halfline{position:absolute;top:32px;bottom:28px;width:0;border-left:1px dashed var(--color-border-soft);z-index:1}
-
-  /* scrim used in narrow overlay fallback */
-  .scrim{position:absolute;inset:0;background:rgba(0,0,0,0.16);z-index:5}
-  :root[data-theme="dark"] .scrim{background:rgba(0,0,0,0.45)}
+  .bracket{position:absolute;border-top:1px solid var(--fg-4);height:8px;border-left:1px solid var(--fg-4);border-right:1px solid var(--fg-4);z-index:11}
+  .bracket .num{position:absolute;left:50%;top:-18px;transform:translateX(-50%);font-family:var(--font-mono);font-size:10px;color:var(--fg-2);background:var(--color-base-100);padding:0 4px;border-radius:3px;border:1px solid var(--color-border-soft);white-space:nowrap}
 
   /* legend */
   .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--fg-3)}
@@ -89,21 +90,125 @@
   .legend .sw-anchor{width:10px;height:10px;border-radius:999px;border:2px solid var(--color-primary);background:var(--color-base-100);position:relative}
   .legend .sw-anchor::after{content:"";position:absolute;inset:1px;border-radius:999px;background:var(--color-primary)}
   .legend .sw-anchor.dashed{border-style:dashed}
-  .legend .sw-line{width:18px;height:0;border-top:1.5px dashed var(--color-primary);opacity:0.55}
 
-  /* rules list */
-  .rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .rule{background:var(--color-base-100);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
-  .rule .k{font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--fg-3)}
-  .rule .v{font-size:13px;color:var(--fg-1);text-wrap:pretty}
-  .rule .v code{font-family:var(--font-mono);font-size:12px;background:var(--color-base-200);border-radius:4px;padding:1px 5px}
+  /* ============================================================
+     PRODUCTION-IDENTICAL menu styles.
+     Copied from ui_kits/app/kit.css. Do not diverge.
+     ============================================================ */
+  .menu { position:absolute; background:var(--color-base-200); border-radius:12px; box-shadow:0 10px 24px rgba(0,0,0,0.14); padding:6px; min-width:180px; z-index:100; border:1px solid var(--color-border-soft); display:flex; flex-direction:column; gap:1px; }
+  .menu a { display:flex; align-items:center; gap:8px; padding:8px 10px; font-size:13px; border-radius:8px; cursor:pointer; color:var(--fg-1); text-decoration:none; user-select:none; line-height:1.2; }
+  .menu a:hover { background:var(--color-base-100); }
+  .menu a.active { background:var(--color-primary); color:var(--color-primary-content); }
 
-  /* status hint chips */
-  .status{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--fg-2);background:var(--color-base-100);border:1px solid var(--color-border-soft);border-radius:999px;padding:3px 8px;font-family:var(--font-mono)}
-  .status.warn{color:var(--color-warning-content);background:#fef4d6;border-color:#f4dfa3}
-  :root[data-theme="dark"] .status.warn{background:#3a2a00;border-color:#7a5b14;color:#f5d585}
+  /* new: leading-icon slot (optional) */
+  .menu a .ico { width:16px; height:16px; flex:0 0 16px; color:var(--fg-3); display:inline-flex; align-items:center; justify-content:center; }
+  .menu a .ico svg { width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; display:block; }
+  .menu a:hover .ico, .menu a.active .ico { color:inherit; }
 
-  .caption{font-size:12px;color:var(--fg-3);margin-top:8px;font-family:var(--font-mono)}
+  /* new: label takes the rest, truncates */
+  .menu a .lab { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+
+  /* new: trailing slot (optional) — value, badge, spinner, check, chevron */
+  .menu a .tr { flex:0 0 auto; display:inline-flex; align-items:center; gap:6px; color:var(--fg-3); font-size:12px; line-height:1; }
+  .menu a .tr .val { color:var(--fg-3); max-width:12ch; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .menu a .tr .badge-count { padding:1px 6px; border:1px solid var(--color-border-soft); border-radius:999px; font-size:10px; line-height:1.4; color:var(--fg-2); font-variant-numeric:tabular-nums; }
+  .menu a .tr .chev { width:12px; height:12px; color:var(--fg-4); transition: transform 200ms cubic-bezier(0.4,0,0.2,1); }
+  .menu a .tr .chk  { width:12px; height:12px; color:var(--fg-1); }
+  .menu a .tr .spn  { width:12px; height:12px; animation: cm-spin 0.9s linear infinite; }
+  .menu a .tr .spn circle { stroke:var(--fg-3); stroke-opacity:0.25; }
+  .menu a .tr .spn path   { stroke:var(--fg-2); }
+  @keyframes cm-spin { to { transform: rotate(360deg); } }
+
+  /* new: separators (consistent rhythm between groups) */
+  .menu .sep { height:1px; background:var(--color-border-soft); margin:5px 4px; }
+
+  /* new: danger row — quiet at rest, tinted on hover */
+  .menu a.danger { color:var(--fg-1); }
+  .menu a.danger:hover { background: rgba(228,0,75,0.10); color: var(--color-error); }
+  .menu a.danger:hover .ico { color: var(--color-error); }
+  :root[data-theme="dark"] .menu a.danger:hover { background: rgba(228,0,75,0.20); }
+
+  /* new: parent row when its accordion is open (single-open) */
+  .menu a[aria-expanded="true"] { background: var(--color-base-100); }
+  .menu a[aria-expanded="true"] .tr .chev { transform: rotate(90deg); }
+
+  /* new: accordion children — indented under the parent label */
+  .menu .acc {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 200ms cubic-bezier(0.4,0,0.2,1);
+    overflow: hidden;
+  }
+  .menu .acc[data-open="true"] { grid-template-rows: 1fr; }
+  .menu .acc > .inner { overflow: hidden; min-height: 0; }
+  .menu .acc .acc-list { display:flex; flex-direction:column; gap:1px; padding:2px 0 4px; }
+  .menu .acc .acc-list a { padding-left: 24px; }
+
+  /* new: bottom-sheet form */
+  .sheet {
+    position:absolute; left:0; right:0; bottom:0;
+    background:var(--color-base-200);
+    border-top-left-radius:16px; border-top-right-radius:16px;
+    box-shadow:0 -8px 24px rgba(0,0,0,0.18);
+    padding:4px 6px max(6px, env(safe-area-inset-bottom));
+    display:flex; flex-direction:column;
+    max-height:85%;
+    z-index:100;
+  }
+  .sheet .handle { width:36px; height:4px; border-radius:999px; background:var(--fg-5); opacity:0.5; margin:8px auto 6px; cursor:grab; }
+  .sheet .handle:active { cursor:grabbing; }
+  .sheet .scroll { overflow-y:auto; display:flex; flex-direction:column; min-height:0;
+    scrollbar-width: thin;
+    scrollbar-color: var(--fg-5) transparent;
+  }
+  .sheet .scroll::-webkit-scrollbar { width: 8px; }
+  .sheet .scroll::-webkit-scrollbar-track { background: transparent; }
+  .sheet .scroll::-webkit-scrollbar-thumb { background: var(--fg-5); border-radius: 999px; border: 2px solid transparent; background-clip: padding-box; }
+  .sheet .scroll::-webkit-scrollbar-thumb:hover { background: var(--fg-4); border: 2px solid transparent; background-clip: padding-box; }
+  .sheet .scroll > a { display:flex; align-items:center; gap:8px; padding:10px 12px; font-size:14px; border-radius:8px; cursor:pointer; color:var(--fg-1); text-decoration:none; }
+  .sheet .scroll > a:active { background:var(--color-base-100); }
+  .sheet .scroll > a.danger { color:var(--fg-1); }
+  .sheet .scroll > a.danger:active { background: rgba(228,0,75,0.10); color: var(--color-error); }
+  .sheet .scroll > a .ico { width:18px; height:18px; flex:0 0 18px; color:var(--fg-3); display:inline-flex; align-items:center; justify-content:center; }
+  .sheet .scroll > a .ico svg { width:18px; height:18px; stroke:currentColor; fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; display:block; }
+  .sheet .scroll > a .lab { flex:1; min-width:0; }
+  .sheet .scroll > a .tr { color:var(--fg-3); font-size:13px; display:inline-flex; align-items:center; gap:6px; }
+  .sheet .scroll .sep { height:1px; background:var(--color-border-soft); margin:5px 4px; }
+
+  /* scrim used by the surface */
+  .scrim{position:absolute;inset:0;background:rgba(0,0,0,0.16);z-index:5}
+  :root[data-theme="dark"] .scrim{background:rgba(0,0,0,0.45)}
+  .scrim.sheet-scrim{background:rgba(0,0,0,0.32)}
+  :root[data-theme="dark"] .scrim.sheet-scrim{background:rgba(0,0,0,0.55)}
+
+  /* open animation */
+  .menu.opening { animation: m-open 160ms cubic-bezier(0.4,0,0.2,1) both; transform-origin: top right; }
+  .menu.opening[data-side="left"]   { transform-origin: top left; }
+  .menu.opening[data-side="bottom"] { transform-origin: bottom center; }
+  @keyframes m-open { from { opacity:0; transform: scale(0.96) translateY(-2px); } to { opacity:1; transform: scale(1) translateY(0); } }
+  .sheet.opening { animation: s-open 260ms cubic-bezier(0.34, 1.4, 0.64, 1) both; }
+  @keyframes s-open { from { transform: translateY(100%); } to { transform: translateY(0); } }
+  @media (prefers-reduced-motion: reduce) {
+    .menu.opening, .sheet.opening, .menu a, .menu .acc, .menu a .tr .chev { animation:none !important; transition:none !important; }
+  }
+
+  /* compact motion table */
+  .mot{width:100%;border-collapse:collapse;font-size:13px;background:var(--color-base-100);border-radius:8px;overflow:hidden}
+  .mot th,.mot td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--color-border-soft)}
+  .mot th{font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--fg-3);background:var(--color-base-200)}
+  .mot tr:last-child td{border-bottom:0}
+  .mot code{font-family:var(--font-mono);font-size:12px;background:var(--color-base-200);border-radius:3px;padding:1px 5px}
+
+  /* anatomy callouts */
+  .anatomy-grid{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:start}
+  @media (max-width:760px){.anatomy-grid{grid-template-columns:1fr}}
+  .anatomy-grid .target{padding:24px;background:var(--color-base-100);border-radius:8px;display:flex;justify-content:center}
+  .anatomy-grid .target .menu{position:relative;animation:none;width:240px}
+  .anatomy-grid ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;counter-reset:slot}
+  .anatomy-grid ol li{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;font-size:13px;color:var(--fg-2);line-height:1.5}
+  .anatomy-grid ol li::before{counter-increment:slot;content:counter(slot);display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:999px;background:var(--color-base-200);font-family:var(--font-mono);font-size:11px;color:var(--fg-2);margin-top:1px}
+  .anatomy-grid ol li b{color:var(--fg-1);font-weight:600}
+  .anatomy-grid ol li code{font-family:var(--font-mono);font-size:11px;background:var(--color-base-200);border-radius:3px;padding:1px 4px}
 </style>
 </head>
 <body>
@@ -113,9 +218,11 @@
   <!-- HEADER                                                       -->
   <!-- ============================================================ -->
   <div class="hd">
-    <div class="eyebrow">Components · Menus · Spec 2026-05-05</div>
+    <div class="eyebrow">Components · Menus · Spec 2026-05-12</div>
     <h1>Context menu — responsive side sheet</h1>
-    <div class="sub">The context menu stops behaving as a cursor-only floating popup. It becomes a responsive side-sheet-like action surface — its side chosen from the trigger location, its width bounded by app-window space, and its submenus placed in the second half of the window when room allows.</div>
+    <div class="sub">
+      One generic context-menu surface. Placement rules from <code style="font-family:var(--font-mono);font-size:12px">#21</code> — nearest-side, width <code style="font-family:var(--font-mono);font-size:12px">min(50% aw, 240px)</code>, expand-then-scroll — locked. <span class="status new" style="padding:2px 8px;font-size:10px;margin:0 2px">polish</span> pass adds: a row primitive with optional slots, a destructive variant that's quiet at rest, submenus as an in-place accordion (no more flyout), and a real bottom-sheet form with a drag handle.
+    </div>
   </div>
 
   <!-- ============================================================ -->
@@ -129,9 +236,9 @@
 
     <div class="tokens">
       <div class="tok"><div class="k">--ctx-max-w</div><div class="v">min(50% aw, 240px) <small>main</small></div></div>
-      <div class="tok"><div class="k">--ctx-min-w</div><div class="v">160px <small>readable floor</small></div></div>
-      <div class="tok"><div class="k">--ctx-sub-region</div><div class="v">second half <small>of app window</small></div></div>
+      <div class="tok"><div class="k">--ctx-min-w</div><div class="v">180px <small>readable floor</small></div></div>
       <div class="tok"><div class="k">--ctx-edge-pad</div><div class="v">8px <small>app inset</small></div></div>
+      <div class="tok"><div class="k">--ctx-sheet-breakpoint</div><div class="v">640px <small>side-sheet ↔ bottom-sheet</small></div></div>
     </div>
 
     <div class="rules" style="margin-top:12px">
@@ -145,27 +252,27 @@
       </div>
       <div class="rule">
         <div class="k">Side selection</div>
-        <div class="v">The menu snaps to the side of the zone its trigger fell into and aligns to that side’s vertical edge of the app body.</div>
+        <div class="v">The menu snaps to the side of the zone its trigger fell into and aligns to that side's vertical edge of the app body.</div>
       </div>
       <div class="rule">
-        <div class="k">Submenus</div>
-        <div class="v">Open in the <em>second half</em> of the app window when the main menu is on the left or the right. Never bigger than the available second half. Never outside the viewport.</div>
+        <div class="k">Submenus → accordion <span class="status new" style="font-size:9px;padding:1px 6px">polish</span></div>
+        <div class="v">No more flyout. A submenu row becomes a normal row whose chevron rotates and whose children expand <em>in place</em>, indented under the parent's label. Single-open at every window width.</div>
       </div>
       <div class="rule">
         <div class="k">Vertical fit — expand, then scroll</div>
-        <div class="v">A menu fills the full available body height when its content needs the room. If items still don’t fit, the menu shows an internal scrollbar as a last resort. The menu never renders below the body or under the composer.</div>
+        <div class="v">A menu fills the full available body height when its content needs the room. If items still don't fit, the menu shows an internal scrollbar as a last resort. The menu never renders below the body or under the composer.</div>
       </div>
       <div class="rule">
         <div class="k">Reserved bottom inset</div>
         <div class="v">Bottom safe zone = <code>composer height + env(safe-area-inset-bottom) + 8px</code>. Menus stop above it; they never overlap the fixed composer.</div>
       </div>
       <div class="rule">
-        <div class="k">Narrow fallback</div>
-        <div class="v">When the window is too narrow for main + submenu side-by-side at usable widths, the submenu opens as an in-place overlay over the main surface with a back affordance to its parent.</div>
+        <div class="k">Bottom-sheet form <span class="status new" style="font-size:9px;padding:1px 6px">polish</span></div>
+        <div class="v">Below <code>640px</code> app width the surface takes a bottom-sheet form: full app width, rounded top, real drag handle, swipe-down-to-dismiss. Sheet grows to fit content up to <code>85%</code> of the body height, then the row list scrolls internally.</div>
       </div>
       <div class="rule">
-        <div class="k">Mobile (≤ 640px)</div>
-        <div class="v">Existing bottom action sheet with grip + Cancel still wins below the breakpoint. Side-sheet rules apply above it.</div>
+        <div class="k">Scrim</div>
+        <div class="v">A subtle scrim sits behind the surface in both forms; slightly stronger in the bottom-sheet form.</div>
       </div>
     </div>
 
@@ -173,22 +280,20 @@
       <span class="swatch"><span class="sw-anchor"></span>Cursor trigger (right-click)</span>
       <span class="swatch"><span class="sw-anchor dashed"></span>Element-center trigger (three-dot)</span>
       <span class="swatch"><span style="width:14px;height:10px;background:rgba(96,93,255,0.12);border:1px dashed var(--color-primary);border-radius:2px;display:inline-block"></span>Snap zone</span>
-      <span class="swatch" style="margin-left:auto;color:var(--fg-4)">Frames are illustrative; not to absolute pixel scale.</span>
+      <span class="swatch" style="margin-left:auto;color:var(--fg-4)">Frames illustrative; not to absolute pixel scale.</span>
     </div>
   </section>
 
   <!-- ============================================================ -->
-  <!-- A: NEAREST-SIDE PLACEMENT (wide window, two triggers)        -->
+  <!-- A: NEAREST-SIDE PLACEMENT                                    -->
   <!-- ============================================================ -->
   <section class="card">
     <div class="head">
       <h2>A · Trigger zones — menu snaps to a side</h2>
-      <div class="note">App window 1280×720. Trigger position picks a quadrant; the menu snaps to that quadrant’s side and fills the body height when needed.</div>
+      <div class="note">App window 1280×720. Trigger position picks a quadrant; the menu snaps to that quadrant's side and fills the body height when needed.</div>
     </div>
 
     <div class="grid-2">
-
-      <!-- A1: right-click on a quest row, near right edge -->
       <div class="stage-wrap">
         <div class="stage-meta">
           <span class="pill">A1 — right-click · right zone · snaps to right side</span>
@@ -202,18 +307,18 @@
               <div class="qrow"><span class="check"></span><span class="ttl">Pick up oat milk &amp; bread</span><span class="more">⋮</span></div>
               <div class="qrow"><span class="check"></span><span class="ttl">Review Q2 proposal draft</span><span class="more">⋮</span></div>
 
-              <!-- snap zone (right half) + cursor trigger -->
               <div style="position:absolute;left:50%;right:0;top:0;bottom:0;background:rgba(96,93,255,0.06);border-left:1px dashed var(--color-primary);opacity:0.7"></div>
               <div class="anchor-label" style="left:74%;top:43%">right zone</div>
               <div class="anchor" style="left:74%;top:43%"></div>
 
-              <!-- menu -->
-              <div class="ctx" style="right:8px;top:8px;width:200px">
-                <div class="item hot"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4.5 12.75l6 6 9-13.5"/></svg></span><span class="lab">Complete</span></div>
-                <div class="item"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg></span><span class="lab">Set as Focus</span></div>
-                <div class="item"><span class="ico"><svg viewBox="0 0 24 24"><path d="M16 9.3h5M3 19.6v-5m0 0h5m-5 0l3.2 3.2a8.2 8.2 0 0013.8-3.7"/></svg></span><span class="lab">Move to space…</span><span class="chev">›</span></div>
+              <div class="menu" style="right:8px;top:8px;width:200px">
+                <a><span class="ico"><svg viewBox="0 0 24 24"><path d="M4.5 12.75l6 6 9-13.5"/></svg></span><span class="lab">Complete</span></a>
+                <a><span class="ico"><svg viewBox="0 0 24 24"><path d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg></span><span class="lab">Set Focus</span></a>
+                <a><span class="ico"><svg viewBox="0 0 24 24"><path d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5"/></svg></span><span class="lab">Move to space</span><span class="tr"><span class="val">Work</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8.25 4.5 7.5 7.5-7.5 7.5"/></svg></span></a>
                 <div class="sep"></div>
-                <div class="item"><span class="ico"><svg viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg></span><span class="lab">Abandon</span></div>
+                <a><span class="ico"><svg viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg></span><span class="lab">Abandon</span></a>
+                <div class="sep"></div>
+                <a class="danger"><span class="ico"><svg viewBox="0 0 24 24"><path d="M14.74 9l-.346 9m-4.788 0L9.26 9M18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0M3 5.79h18"/></svg></span><span class="lab">Delete</span></a>
               </div>
             </div>
             <div class="composer">Write a message…</div>
@@ -222,7 +327,6 @@
         <div class="caption">Cursor lands in the right zone → menu snaps to the right edge of the body. Exact <code>(x,y)</code> only classifies the zone.</div>
       </div>
 
-      <!-- A2: three-dot button on left -->
       <div class="stage-wrap">
         <div class="stage-meta">
           <span class="pill">A2 — three-dot · left zone · snaps to left side</span>
@@ -235,154 +339,115 @@
                 <div style="display:flex;align-items:center;gap:8px">
                   <span class="check"></span>
                   <span class="ttl" style="font-weight:600;color:var(--fg-1)">Ship MVP to Linux flatpak</span>
-                  <span class="more" id="trig-a2" style="position:relative">⋮</span>
+                  <span class="more">⋮</span>
                 </div>
                 <div style="font-size:10px;color:var(--fg-3);padding-left:22px">Verify build · push to flathub · update desktop file</div>
-                <div style="display:flex;gap:6px;padding-left:22px">
-                  <span style="font-size:10px;color:var(--fg-3);font-family:var(--font-mono)">today</span>
-                  <span style="font-size:10px;color:var(--fg-3);font-family:var(--font-mono)">·  09:00</span>
-                </div>
               </div>
               <div class="qrow"><span class="check"></span><span class="ttl">Pick up oat milk &amp; bread</span><span class="more">⋮</span></div>
               <div class="qrow"><span class="check"></span><span class="ttl">Review Q2 proposal draft</span><span class="more">⋮</span></div>
 
-              <!-- snap zone (left half) + element-center trigger -->
               <div style="position:absolute;left:0;width:50%;top:0;bottom:0;background:rgba(96,93,255,0.06);border-right:1px dashed var(--color-primary);opacity:0.7"></div>
               <div class="anchor-label" style="left:46%;top:21%">left zone</div>
               <div class="anchor elem" style="left:46%;top:21%"></div>
 
-              <!-- menu pinned LEFT (nearest app-window side; trigger is mid-left of viewport in a quarter-screen window we'd see this; here trigger lives at 46% but viewport is wide so demo intentionally pins left to show the rule's left-side variant) -->
-              <div class="ctx" style="left:8px;top:8px;width:220px">
-                <div class="item"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4.5 12.75l6 6 9-13.5"/></svg></span><span class="lab">Complete</span></div>
-                <div class="item"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg></span><span class="lab">Set as Focus</span></div>
-                <div class="item hot"><span class="ico"><svg viewBox="0 0 24 24"><path d="M16 9.3h5M3 19.6v-5m0 0h5m-5 0l3.2 3.2a8.2 8.2 0 0013.8-3.7"/></svg></span><span class="lab">Move to space…</span><span class="chev">›</span></div>
-                <div class="item"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 5h18M8 5V3h8v2m-9 0v14h10V5"/></svg></span><span class="lab">Edit</span></div>
+              <div class="menu" style="left:8px;top:8px;width:200px">
+                <a><span class="ico"><svg viewBox="0 0 24 24"><path d="M4.5 12.75l6 6 9-13.5"/></svg></span><span class="lab">Complete</span></a>
+                <a><span class="ico"><svg viewBox="0 0 24 24"><path d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg></span><span class="lab">Set Focus</span></a>
+                <a><span class="ico"><svg viewBox="0 0 24 24"><path d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5"/></svg></span><span class="lab">Move to space</span><span class="tr"><span class="val">Work</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8.25 4.5 7.5 7.5-7.5 7.5"/></svg></span></a>
                 <div class="sep"></div>
-                <div class="item"><span class="ico"><svg viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg></span><span class="lab">Abandon</span></div>
+                <a><span class="ico"><svg viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg></span><span class="lab">Abandon</span></a>
+                <div class="sep"></div>
+                <a class="danger"><span class="ico"><svg viewBox="0 0 24 24"><path d="M14.74 9l-.346 9m-4.788 0L9.26 9M18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0M3 5.79h18"/></svg></span><span class="lab">Delete</span></a>
               </div>
             </div>
             <div class="composer">Write a message…</div>
           </div>
         </div>
-        <div class="caption">Three-dot center falls in the left zone → menu snaps to the left edge. The trigger’s exact pixel position is not the menu’s pixel position.</div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ============================================================ -->
-  <!-- B: SECOND-HALF SUBMENU (the canonical case)                  -->
-  <!-- ============================================================ -->
-  <section class="card">
-    <div class="head">
-      <h2>B · Second-half submenu placement</h2>
-      <div class="note">When the main menu sits on the left, its submenu opens in the right half. And vice versa.</div>
-    </div>
-
-    <div class="grid-2">
-
-      <!-- B1: main on left -> sub on right half -->
-      <div class="stage-wrap">
-        <div class="stage-meta">
-          <span class="pill">B1 — main left · sub right-half</span>
-          <span class="status">aw 1280 · sub ≤ 50% aw</span>
-        </div>
-        <div class="stage" style="height:300px">
-          <div class="appwin" style="inset:12px">
-            <div class="body">
-              <div class="halfline" style="left:50%"></div>
-              <div class="qrow active"><span class="check"></span><span class="ttl">Review Q2 proposal draft</span><span class="more">⋮</span></div>
-              <div class="qrow"><span class="check"></span><span class="ttl">Send slides to Priya</span><span class="more">⋮</span></div>
-              <div class="qrow"><span class="check"></span><span class="ttl">Pin retro doc</span><span class="more">⋮</span></div>
-
-              <!-- main menu (left side) -->
-              <div class="ctx" style="left:8px;top:8px;width:220px">
-                <div class="item"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4.5 12.75l6 6 9-13.5"/></svg></span><span class="lab">Complete</span></div>
-                <div class="item"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg></span><span class="lab">Set as Focus</span></div>
-                <div class="item hot"><span class="ico"><svg viewBox="0 0 24 24"><path d="M16 9.3h5M3 19.6v-5m0 0h5m-5 0l3.2 3.2a8.2 8.2 0 0013.8-3.7"/></svg></span><span class="lab">Move to space…</span><span class="chev">›</span></div>
-                <div class="sep"></div>
-              </div>
-
-              <!-- submenu (right half) — flush with main, no gap -->
-              <div class="ctx" style="left:calc(8px + 220px);top:8px;width:38%;border-top-left-radius:0;border-bottom-left-radius:0;border-left:0">
-                <div class="head"><span class="ttl">Move to space</span></div>
-                <div class="item"><span class="ico" style="color:var(--space-color-personal)">●</span><span class="lab">Personal</span></div>
-                <div class="item"><span class="ico" style="color:var(--space-color-family)">●</span><span class="lab">Family</span></div>
-                <div class="item hot"><span class="ico" style="color:var(--space-color-work)">●</span><span class="lab">Work</span><span class="chev">✓</span></div>
-                <div class="sep"></div>
-                <div class="item"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span class="lab">New space…</span></div>
-              </div>
-
-              <!-- bracket showing right-half region -->
-              <div class="bracket" style="left:50%;right:8px;bottom:6px"><span class="num">right half · sub region</span></div>
-            </div>
-            <div class="composer">Write a message…</div>
-          </div>
-        </div>
-        <div class="caption">Submenu sits in the half opposite the main menu, flush with the inner edge.</div>
-      </div>
-
-      <!-- B2: main on right -> sub on left half -->
-      <div class="stage-wrap">
-        <div class="stage-meta">
-          <span class="pill">B2 — main right · sub left-half</span>
-          <span class="status">aw 1280 · sub ≤ 50% aw</span>
-        </div>
-        <div class="stage" style="height:300px">
-          <div class="appwin" style="inset:12px">
-            <div class="body">
-              <div class="halfline" style="left:50%"></div>
-              <div class="qrow"><span class="check"></span><span class="ttl">Morning walk</span><span class="more">⋮</span></div>
-              <div class="qrow active"><span class="check"></span><span class="ttl">Reply to Mum about Easter</span><span class="more">⋮</span></div>
-              <div class="qrow"><span class="check"></span><span class="ttl">Book dentist appointment</span><span class="more">⋮</span></div>
-
-              <!-- anchor right side cursor -->
-              <div class="anchor" style="left:78%;top:48%"></div>
-
-              <!-- main menu (right side) -->
-              <div class="ctx" style="right:8px;top:8px;width:220px">
-                <div class="item"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4.5 12.75l6 6 9-13.5"/></svg></span><span class="lab">Complete</span></div>
-                <div class="item hot"><span class="ico"><svg viewBox="0 0 24 24"><path d="M16 9.3h5M3 19.6v-5m0 0h5m-5 0l3.2 3.2a8.2 8.2 0 0013.8-3.7"/></svg></span><span class="lab">Move to space…</span><span class="chev">›</span></div>
-                <div class="item"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg></span><span class="lab">Set as Focus</span></div>
-                <div class="sep"></div>
-                <div class="item"><span class="ico"><svg viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg></span><span class="lab">Abandon</span></div>
-              </div>
-
-              <!-- submenu (left half) — flush with main, no gap -->
-              <div class="ctx" style="right:calc(8px + 220px);top:8px;width:38%;border-top-right-radius:0;border-bottom-right-radius:0;border-right:0">
-                <div class="head"><span class="ttl">Move to space</span></div>
-                <div class="item"><span class="ico" style="color:var(--space-color-personal)">●</span><span class="lab">Personal</span></div>
-                <div class="item hot"><span class="ico" style="color:var(--space-color-family)">●</span><span class="lab">Family</span><span class="chev">✓</span></div>
-                <div class="item"><span class="ico" style="color:var(--space-color-work)">●</span><span class="lab">Work</span></div>
-                <div class="sep"></div>
-                <div class="item"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span class="lab">New space…</span></div>
-              </div>
-
-              <div class="bracket" style="left:8px;width:42%;bottom:6px"><span class="num">left half · sub region</span></div>
-            </div>
-            <div class="composer">Write a message…</div>
-          </div>
-        </div>
-        <div class="caption">Right-anchored main → submenu in the left half. Submenu height clamped to viewport with internal scroll if longer.</div>
+        <div class="caption">Three-dot center falls in the left zone → menu snaps to the left edge. The trigger's exact pixel position is not the menu's pixel position.</div>
       </div>
     </div>
   </section>
 
   <!-- ============================================================ -->
-  <!-- C: NARROW FALLBACK + QUARTER-SCREEN COMPARISON               -->
+  <!-- B: ACCORDION SUBMENU (replaces second-half flyout)           -->
   <!-- ============================================================ -->
   <section class="card">
     <div class="head">
-      <h2>C · Narrow window — overlay submenu with back nav</h2>
-      <div class="note">When main + sub cannot fit side-by-side at usable widths, the submenu opens in-place over the main surface with a back affordance.</div>
+      <h2>B · Submenus as an in-place accordion <span class="status new" style="font-size:10px;padding:2px 7px;margin-left:6px">polish</span></h2>
+      <div class="note">The old behaviour opened a second flyout in the opposite half of the app window. This pass replaces it with an accordion that expands inside the same surface — same mental model at every width.</div>
+    </div>
+
+    <div class="grid-3">
+      <div class="stage-wrap">
+        <div class="stage-meta">
+          <span class="pill">B1 — closed</span>
+          <span class="status">chevron 0°</span>
+        </div>
+        <div class="stage" style="height:240px;display:flex;justify-content:center;align-items:center">
+          <div class="menu" style="position:relative;width:220px">
+            <a><span class="ico"><svg viewBox="0 0 24 24"><path d="M4.5 12.75l6 6 9-13.5"/></svg></span><span class="lab">Complete</span></a>
+            <a><span class="ico"><svg viewBox="0 0 24 24"><path d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg></span><span class="lab">Set Focus</span></a>
+            <a aria-expanded="false"><span class="ico"><svg viewBox="0 0 24 24"><path d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5"/></svg></span><span class="lab">Move to space</span><span class="tr"><span class="val">Work</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8.25 4.5 7.5 7.5-7.5 7.5"/></svg></span></a>
+            <div class="sep"></div>
+            <a><span class="ico"><svg viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg></span><span class="lab">Abandon</span></a>
+          </div>
+        </div>
+        <div class="caption">Picker row with a trailing value + chevron. Hover, click, or <code>→</code>/<code>Enter</code> opens the children.</div>
+      </div>
+
+      <div class="stage-wrap">
+        <div class="stage-meta">
+          <span class="pill">B2 — open</span>
+          <span class="status">parent highlighted · chevron 90°</span>
+        </div>
+        <div class="stage" style="height:240px;display:flex;justify-content:center;align-items:center">
+          <div class="menu" style="position:relative;width:220px">
+            <a><span class="ico"><svg viewBox="0 0 24 24"><path d="M4.5 12.75l6 6 9-13.5"/></svg></span><span class="lab">Complete</span></a>
+            <a aria-expanded="true"><span class="ico"><svg viewBox="0 0 24 24"><path d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5"/></svg></span><span class="lab">Move to space</span><span class="tr"><span class="val">Work</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8.25 4.5 7.5 7.5-7.5 7.5"/></svg></span></a>
+            <div class="acc" data-open="true"><div class="inner"><div class="acc-list">
+              <a><span class="ico" style="color:var(--space-color-personal)"><span style="width:7px;height:7px;border-radius:999px;background:currentColor"></span></span><span class="lab">Personal</span></a>
+              <a><span class="ico" style="color:var(--space-color-family)"><span style="width:7px;height:7px;border-radius:999px;background:currentColor"></span></span><span class="lab">Family</span></a>
+              <a><span class="ico" style="color:var(--space-color-work)"><span style="width:7px;height:7px;border-radius:999px;background:currentColor"></span></span><span class="lab">Work</span><span class="tr"><svg class="chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.75l6 6 9-13.5"/></svg></span></a>
+            </div></div></div>
+            <div class="sep"></div>
+            <a><span class="ico"><svg viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg></span><span class="lab">Abandon</span></a>
+          </div>
+        </div>
+        <div class="caption">Children render as radio rows, indented under the parent's label. Current pick gets a checkmark. Single-open: opening another picker collapses this one.</div>
+      </div>
+
+      <div class="stage-wrap">
+        <div class="stage-meta">
+          <span class="pill">B3 — after select</span>
+          <span class="status">collapses · value updates</span>
+        </div>
+        <div class="stage" style="height:240px;display:flex;justify-content:center;align-items:center">
+          <div class="menu" style="position:relative;width:220px">
+            <a><span class="ico"><svg viewBox="0 0 24 24"><path d="M4.5 12.75l6 6 9-13.5"/></svg></span><span class="lab">Complete</span></a>
+            <a aria-expanded="false"><span class="ico"><svg viewBox="0 0 24 24"><path d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5"/></svg></span><span class="lab">Move to space</span><span class="tr"><span class="val">Family</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8.25 4.5 7.5 7.5-7.5 7.5"/></svg></span></a>
+            <div class="sep"></div>
+            <a><span class="ico"><svg viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg></span><span class="lab">Abandon</span></a>
+          </div>
+        </div>
+        <div class="caption">Click on a child collapses the accordion and updates the parent's trailing value to the new pick.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- C: NARROW + MOBILE BOTTOM SHEET                              -->
+  <!-- ============================================================ -->
+  <section class="card">
+    <div class="head">
+      <h2>C · Narrow window &amp; mobile bottom-sheet</h2>
+      <div class="note">Below the breakpoint the surface takes its sheet form. Same row primitive inside, just bigger touch targets.</div>
     </div>
 
     <div class="grid-3">
 
-      <!-- C1: quarter-screen window, main only -->
       <div class="stage-wrap">
         <div class="stage-meta">
-          <span class="pill">C1 — quarter-screen · main</span>
+          <span class="pill">C1 — quarter-screen · side-sheet still wins</span>
           <span class="status">aw 480 · main 240</span>
         </div>
         <div class="stage" style="height:320px">
@@ -394,26 +459,24 @@
 
               <div class="anchor" style="left:80%;top:18%"></div>
 
-              <div class="ctx" style="left:6px;right:6px;top:8px">
-                <div class="item"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4.5 12.75l6 6 9-13.5"/></svg></span><span class="lab">Complete</span></div>
-                <div class="item hot"><span class="ico"><svg viewBox="0 0 24 24"><path d="M16 9.3h5M3 19.6v-5m0 0h5m-5 0l3.2 3.2a8.2 8.2 0 0013.8-3.7"/></svg></span><span class="lab">Move to space…</span><span class="chev">›</span></div>
+              <div class="menu" style="left:6px;right:6px;top:8px">
+                <a><span class="ico"><svg viewBox="0 0 24 24"><path d="M4.5 12.75l6 6 9-13.5"/></svg></span><span class="lab">Complete</span></a>
+                <a aria-expanded="false"><span class="ico"><svg viewBox="0 0 24 24"><path d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5"/></svg></span><span class="lab">Move to space</span><span class="tr"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8.25 4.5 7.5 7.5-7.5 7.5"/></svg></span></a>
                 <div class="sep"></div>
-                <div class="item"><span class="ico"><svg viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg></span><span class="lab">Abandon</span></div>
+                <a><span class="ico"><svg viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg></span><span class="lab">Abandon</span></a>
               </div>
             </div>
             <div class="composer" style="font-size:9px">Write a message…</div>
           </div>
-          <!-- ghost: rest of the screen out of bounds -->
           <div style="position:absolute;left:222px;right:0;top:0;bottom:0;background:repeating-linear-gradient(135deg,transparent 0 6px,var(--color-base-200) 6px 7px);opacity:0.5"></div>
         </div>
-        <div class="caption">aw is 480px → menu still capped at 240, but practically clamps to <code>min(50% aw, 240)</code> = 240. Single surface only.</div>
+        <div class="caption">App-window 480px → menu still capped at <code>min(50% aw, 240)</code>. Side-sheet form holds.</div>
       </div>
 
-      <!-- C2: quarter-screen, submenu in-place over main -->
       <div class="stage-wrap">
         <div class="stage-meta">
-          <span class="pill">C2 — narrow · submenu in-place</span>
-          <span class="status warn">no room for two surfaces</span>
+          <span class="pill">C2 — narrow + open accordion in place</span>
+          <span class="status">no flyout, no overlay</span>
         </div>
         <div class="stage" style="height:320px">
           <div class="appwin" style="left:12px;top:12px;bottom:12px;width:200px">
@@ -422,36 +485,28 @@
               <div class="qrow"><span class="check"></span><span class="ttl">Oat milk &amp; bread</span><span class="more">⋮</span></div>
               <div class="qrow"><span class="check"></span><span class="ttl">Book dentist</span><span class="more">⋮</span></div>
 
-              <!-- scrim -->
-              <div class="scrim"></div>
-
-              <!-- in-place submenu with back -->
-              <div class="ctx" style="left:6px;right:6px;top:8px">
-                <div class="head" style="display:flex;justify-content:flex-start;gap:8px">
-                  <span class="back" style="display:inline-flex;align-items:center;gap:4px;color:var(--fg-2);font-size:11px;font-weight:600">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-                    Quest actions
-                  </span>
-                  <span class="ttl" style="margin-left:auto">Move to space</span>
-                </div>
-                <div class="item"><span class="ico" style="color:var(--space-color-personal)">●</span><span class="lab">Personal</span></div>
-                <div class="item hot"><span class="ico" style="color:var(--space-color-family)">●</span><span class="lab">Family</span><span class="chev">✓</span></div>
-                <div class="item"><span class="ico" style="color:var(--space-color-work)">●</span><span class="lab">Work</span></div>
+              <div class="menu" style="left:6px;right:6px;top:8px">
+                <a><span class="ico"><svg viewBox="0 0 24 24"><path d="M4.5 12.75l6 6 9-13.5"/></svg></span><span class="lab">Complete</span></a>
+                <a aria-expanded="true"><span class="ico"><svg viewBox="0 0 24 24"><path d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5"/></svg></span><span class="lab">Move to space</span><span class="tr"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8.25 4.5 7.5 7.5-7.5 7.5"/></svg></span></a>
+                <div class="acc" data-open="true"><div class="inner"><div class="acc-list">
+                  <a><span class="ico" style="color:var(--space-color-personal)"><span style="width:7px;height:7px;border-radius:999px;background:currentColor"></span></span><span class="lab">Personal</span></a>
+                  <a><span class="ico" style="color:var(--space-color-family)"><span style="width:7px;height:7px;border-radius:999px;background:currentColor"></span></span><span class="lab">Family</span><span class="tr"><svg class="chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.75l6 6 9-13.5"/></svg></span></a>
+                  <a><span class="ico" style="color:var(--space-color-work)"><span style="width:7px;height:7px;border-radius:999px;background:currentColor"></span></span><span class="lab">Work</span></a>
+                </div></div></div>
                 <div class="sep"></div>
-                <div class="item"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span class="lab">New space…</span></div>
+                <a><span class="ico"><svg viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg></span><span class="lab">Abandon</span></a>
               </div>
             </div>
             <div class="composer" style="font-size:9px">Write a message…</div>
           </div>
           <div style="position:absolute;left:222px;right:0;top:0;bottom:0;background:repeating-linear-gradient(135deg,transparent 0 6px,var(--color-base-200) 6px 7px);opacity:0.5"></div>
         </div>
-        <div class="caption">Submenu opens in place; header gets a back chevron labeled with the parent menu's title. Same back rule on mobile sheet.</div>
+        <div class="caption">The accordion is the submenu at every width. No back-nav overlay, no flyout — one mental model.</div>
       </div>
 
-      <!-- C3: mobile bottom sheet preserved -->
       <div class="stage-wrap">
         <div class="stage-meta">
-          <span class="pill">C3 — mobile · bottom sheet (unchanged)</span>
+          <span class="pill">C3 — mobile bottom-sheet <span class="status new" style="font-size:9px;padding:1px 6px">polish</span></span>
           <span class="status">vw ≤ 640</span>
         </div>
         <div class="stage" style="height:320px">
@@ -461,39 +516,112 @@
               <div class="qrow"><span class="check"></span><span class="ttl">Reply to Mum</span></div>
               <div class="qrow"><span class="check"></span><span class="ttl">Pick up oat milk</span></div>
             </div>
-            <div class="scrim"></div>
-            <div style="position:absolute;left:6px;right:6px;bottom:6px;background:var(--color-base-200);border-radius:14px 14px 8px 8px;padding:6px 0 8px;box-shadow:0 -8px 24px rgba(0,0,0,0.15)">
-              <div style="width:30px;height:3px;background:var(--fg-5);opacity:0.5;border-radius:999px;margin:6px auto 8px"></div>
-              <div style="background:var(--color-base-100);border-radius:8px;margin:0 8px 6px;overflow:hidden">
-                <div style="display:flex;align-items:center;gap:8px;padding:8px 10px;font-size:11px;border-bottom:1px solid var(--color-border-soft)"><span style="width:12px;height:12px;border-radius:999px;background:var(--space-color-personal)"></span>Personal</div>
-                <div style="display:flex;align-items:center;gap:8px;padding:8px 10px;font-size:11px;border-bottom:1px solid var(--color-border-soft)"><span style="width:12px;height:12px;border-radius:999px;background:var(--space-color-family)"></span>Family</div>
-                <div style="display:flex;align-items:center;gap:8px;padding:8px 10px;font-size:11px"><span style="width:12px;height:12px;border-radius:999px;background:var(--space-color-work)"></span>Work</div>
+            <div class="scrim sheet-scrim"></div>
+            <div class="sheet">
+              <div class="handle"></div>
+              <div class="scroll">
+                <a><span class="ico"><svg viewBox="0 0 24 24"><path d="M4.5 12.75l6 6 9-13.5"/></svg></span><span class="lab">Complete</span></a>
+                <a><span class="ico"><svg viewBox="0 0 24 24"><path d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg></span><span class="lab">Set Focus</span></a>
+                <a><span class="ico"><svg viewBox="0 0 24 24"><path d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5"/></svg></span><span class="lab">Move to space</span><span class="tr">Work</span></a>
+                <div class="sep"></div>
+                <a><span class="ico"><svg viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg></span><span class="lab">Abandon</span></a>
+                <a class="danger"><span class="ico"><svg viewBox="0 0 24 24"><path d="M14.74 9l-.346 9m-4.788 0L9.26 9M18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0M3 5.79h18"/></svg></span><span class="lab">Delete</span></a>
               </div>
-              <div style="background:var(--color-base-100);border-radius:8px;margin:8px 8px 0;text-align:center;padding:8px;font-size:11px;font-weight:600;color:var(--color-primary)">Cancel</div>
             </div>
           </div>
         </div>
-        <div class="caption">Phone-width keeps the existing bottom action sheet — the side-sheet rules apply only above the breakpoint.</div>
+        <div class="caption">Real drag handle (<code>cursor:grab</code>). Drag past <code>120px</code> or release at <code>v &gt; 0.6</code> dismisses. Sheet grows to fit content up to 85% body, then scrolls.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- D: ROW ANATOMY                                               -->
+  <!-- ============================================================ -->
+  <section class="card">
+    <div class="head">
+      <h2>D · Row anatomy <span class="status new" style="font-size:10px;padding:2px 7px;margin-left:6px">polish</span></h2>
+      <div class="note">One row primitive. Each slot is optional and can compose with any other. Base styles (<code style="font-family:var(--font-mono);font-size:12px">.menu a</code>) are unchanged from <code style="font-family:var(--font-mono);font-size:12px">ui_kits/app/kit.css</code> — what's new is the slot markup conventions inside.</div>
+    </div>
+
+    <div class="anatomy-grid">
+      <div class="target">
+        <div class="menu" style="width:240px">
+          <a><span class="ico"><svg viewBox="0 0 24 24"><path d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5"/></svg></span><span class="lab">Move to space</span><span class="tr"><span class="val">Work</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8.25 4.5 7.5 7.5-7.5 7.5"/></svg></span></a>
+          <a><span class="ico"><svg viewBox="0 0 24 24"><path d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.347a1.125 1.125 0 010 1.972l-11.54 6.347a1.125 1.125 0 01-1.667-.986V5.653z"/></svg></span><span class="lab">Make active</span><span class="tr"><svg class="spn" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke-width="2.5"/><path d="M21 12a9 9 0 0 0-9-9" stroke-width="2.5" stroke-linecap="round"/></svg></span></a>
+          <a><span class="ico" style="color:var(--space-color-family)"><span style="width:7px;height:7px;border-radius:999px;background:currentColor"></span></span><span class="lab">Family</span><span class="tr"><span class="badge-count">12</span></span></a>
+        </div>
+      </div>
+      <ol>
+        <li><div><b>Leading icon</b> <code>.ico</code> — Heroicon outline, 16px, 1.7 stroke. Inherits row color. Omit for plain rows.</div></li>
+        <li><div><b>Label</b> <code>.lab</code> — sentence case. Truncates with ellipsis.</div></li>
+        <li><div><b>Trailing value</b> <code>.tr .val</code> — current pick of a picker row, or a hint. Dim. Truncates to 12ch.</div></li>
+        <li><div><b>Trailing chevron</b> <code>.tr .chev</code> — present when the row expands an accordion. Rotates 0° → 90° via <code>[aria-expanded="true"]</code>.</div></li>
+        <li><div><b>Trailing spinner</b> <code>.tr .spn</code> — for async rows. Sits in place; no structural shift.</div></li>
+        <li><div><b>Trailing badge</b> <code>.tr .badge-count</code> — small outlined pill for counts.</div></li>
+        <li><div><b>Trailing checkmark</b> <code>.tr .chk</code> — radio rows; selected child only.</div></li>
+        <li><div><b>Separator</b> <code>.sep</code> — between groups (consistent rhythm).</div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- E: DANGER + STATES                                           -->
+  <!-- ============================================================ -->
+  <section class="card">
+    <div class="head">
+      <h2>E · Danger row — quiet at rest, loud on hover <span class="status new" style="font-size:10px;padding:2px 7px;margin-left:6px">polish</span></h2>
+      <div class="note">Today destructive rows are always red text. They shout. New: <code style="font-family:var(--font-mono);font-size:12px">.menu a.danger</code> looks like a normal row until the cursor enters it, then takes a soft red wash. <em>Abandon</em> is intentionally not danger; only <em>Delete</em> is.</div>
+    </div>
+
+    <div class="grid-3">
+      <div class="stage-wrap">
+        <div class="stage-meta"><span class="pill">E1 — rest</span></div>
+        <div class="stage" style="height:140px;display:flex;align-items:center;justify-content:center">
+          <div class="menu" style="position:relative;width:200px">
+            <a class="danger"><span class="ico"><svg viewBox="0 0 24 24"><path d="M14.74 9l-.346 9m-4.788 0L9.26 9M18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0M3 5.79h18"/></svg></span><span class="lab">Delete</span></a>
+          </div>
+        </div>
+        <div class="caption">Normal label color. Quiet icon. Reads as any other row.</div>
+      </div>
+
+      <div class="stage-wrap">
+        <div class="stage-meta"><span class="pill">E2 — hover</span></div>
+        <div class="stage" style="height:140px;display:flex;align-items:center;justify-content:center">
+          <div class="menu" style="position:relative;width:200px">
+            <a class="danger" style="background:rgba(228,0,75,0.10);color:var(--color-error)"><span class="ico" style="color:var(--color-error)"><svg viewBox="0 0 24 24"><path d="M14.74 9l-.346 9m-4.788 0L9.26 9M18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0M3 5.79h18"/></svg></span><span class="lab">Delete</span></a>
+          </div>
+        </div>
+        <div class="caption">Background tints <code>error / 10</code>, label + icon recolor to <code>--color-error</code>.</div>
+      </div>
+
+      <div class="stage-wrap">
+        <div class="stage-meta"><span class="pill">E3 — Abandon stays calm</span></div>
+        <div class="stage" style="height:140px;display:flex;align-items:center;justify-content:center">
+          <div class="menu" style="position:relative;width:200px">
+            <a><span class="ico"><svg viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg></span><span class="lab">Abandon</span></a>
+          </div>
+        </div>
+        <div class="caption">Abandon is a calm action in Fini's vocabulary, not a destructive one. Plain row, no danger styling.</div>
       </div>
     </div>
   </section>
 
   <!-- ============================================================ -->
-  <!-- E: VERTICAL FIT — EXPAND, THEN SCROLL                        -->
+  <!-- F: VERTICAL FIT — preserved from #21                         -->
   <!-- ============================================================ -->
   <section class="card">
     <div class="head">
-      <h2>E · Vertical fit — expand to body, scroll as last resort</h2>
-      <div class="note">A menu may grow to the full body height. When content still overflows, an internal scrollbar appears. The menu never crosses the bottom inset (composer + safe area + 8px).</div>
+      <h2>F · Vertical fit — expand to body, scroll as last resort</h2>
+      <div class="note">A menu may grow to the full body height. When content still overflows, an internal scrollbar appears. The menu never crosses the bottom inset (composer + safe area + 8px). <em>Unchanged from #21.</em></div>
     </div>
 
     <div class="grid-3">
 
-      <!-- E1: EXPAND UPWARD -->
       <div class="stage-wrap">
         <div class="stage-meta">
-          <span class="pill">E1 — expand upward when zone is bottom</span>
-          <span class="status">trigger near bottom</span>
+          <span class="pill">F1 — expand upward when zone is bottom</span>
         </div>
         <div class="stage" style="height:300px">
           <div class="appwin" style="inset:12px">
@@ -503,30 +631,26 @@
               <div class="qrow"><span class="check"></span><span class="ttl">Pick up oat milk &amp; bread</span><span class="more">⋮</span></div>
               <div class="qrow active"><span class="check"></span><span class="ttl">Book dentist appointment</span><span class="more">⋮</span></div>
 
-              <!-- trigger near bottom -->
               <div class="anchor-label" style="left:78%;top:80%">trigger</div>
               <div class="anchor elem" style="left:78%;top:80%"></div>
 
-              <!-- menu OPENS UPWARD from anchor -->
-              <div class="ctx" style="right:8px;bottom:10%;width:200px">
-                <div class="item"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4.5 12.75l6 6 9-13.5"/></svg></span><span class="lab">Complete</span></div>
-                <div class="item"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg></span><span class="lab">Set as Focus</span></div>
-                <div class="item"><span class="ico"><svg viewBox="0 0 24 24"><path d="M16 9.3h5M3 19.6v-5m0 0h5m-5 0l3.2 3.2a8.2 8.2 0 0013.8-3.7"/></svg></span><span class="lab">Move to space…</span><span class="chev">›</span></div>
+              <div class="menu" style="right:8px;bottom:10%;width:200px">
+                <a><span class="ico"><svg viewBox="0 0 24 24"><path d="M4.5 12.75l6 6 9-13.5"/></svg></span><span class="lab">Complete</span></a>
+                <a><span class="ico"><svg viewBox="0 0 24 24"><path d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg></span><span class="lab">Set Focus</span></a>
+                <a><span class="ico"><svg viewBox="0 0 24 24"><path d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5"/></svg></span><span class="lab">Move to space</span><span class="tr"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8.25 4.5 7.5 7.5-7.5 7.5"/></svg></span></a>
                 <div class="sep"></div>
-                <div class="item"><span class="ico"><svg viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg></span><span class="lab">Abandon</span></div>
+                <a><span class="ico"><svg viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg></span><span class="lab">Abandon</span></a>
               </div>
             </div>
             <div class="composer">Write a message…</div>
           </div>
         </div>
-        <div class="caption">Trigger falls in the bottom zone → menu snaps to the bottom edge and grows upward to fit its items.</div>
+        <div class="caption">Trigger falls in the bottom zone → menu snaps to the bottom edge and grows upward.</div>
       </div>
 
-      <!-- E2: FILL BODY HEIGHT -->
       <div class="stage-wrap">
         <div class="stage-meta">
-          <span class="pill">E2 — fill body height</span>
-          <span class="status">tall menu</span>
+          <span class="pill">F2 — fill body height</span>
         </div>
         <div class="stage" style="height:300px">
           <div class="appwin" style="inset:12px">
@@ -537,15 +661,14 @@
 
               <div class="anchor" style="left:78%;top:55%"></div>
 
-              <!-- menu would naturally start at anchor 55% but shifts up so its bottom hits viewport-bottom inset -->
-              <div class="ctx" style="right:8px;bottom:10%;width:200px">
-                <div class="item"><span class="lab">Complete</span></div>
-                <div class="item"><span class="lab">Set as Focus</span></div>
-                <div class="item"><span class="lab">Move to space…</span><span class="chev">›</span></div>
-                <div class="item"><span class="lab">Edit</span></div>
-                <div class="item"><span class="lab">Duplicate</span></div>
+              <div class="menu" style="right:8px;bottom:10%;width:200px">
+                <a><span class="lab">Complete</span></a>
+                <a><span class="lab">Set Focus</span></a>
+                <a aria-expanded="false"><span class="lab">Move to space</span><span class="tr"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8.25 4.5 7.5 7.5-7.5 7.5"/></svg></span></a>
+                <a><span class="lab">Edit</span></a>
+                <a><span class="lab">Duplicate</span></a>
                 <div class="sep"></div>
-                <div class="item"><span class="lab">Abandon</span></div>
+                <a><span class="lab">Abandon</span></a>
               </div>
 
               <div class="bracket" style="right:8px;width:200px;bottom:6px;height:6px"><span class="num">8px bottom inset</span></div>
@@ -553,14 +676,13 @@
             <div class="composer">Write a message…</div>
           </div>
         </div>
-        <div class="caption">When items would overflow, the menu expands to fill the full body height between the top inset and the bottom inset before any scrolling kicks in.</div>
+        <div class="caption">When items would overflow, the menu expands to fill the full body height between top inset and bottom inset before any scrolling.</div>
       </div>
 
-      <!-- E3: SCROLLBAR (LAST RESORT) -->
       <div class="stage-wrap">
         <div class="stage-meta">
-          <span class="pill">E3 — internal scrollbar (last resort)</span>
-          <span class="status warn">items exceed full body height</span>
+          <span class="pill">F3 — internal scrollbar (last resort)</span>
+          <span class="status warn">items exceed body height</span>
         </div>
         <div class="stage" style="height:300px">
           <div class="appwin" style="inset:12px">
@@ -571,255 +693,69 @@
 
               <div class="anchor" style="left:78%;top:35%"></div>
 
-              <!-- menu fills full body height; items overflow even at full height → scrollbar -->
-              <div class="ctx" style="right:8px;top:8px;bottom:10%;width:210px;overflow:hidden;display:flex;flex-direction:column">
+              <div class="menu" style="right:8px;top:8px;bottom:10%;width:210px;overflow:hidden;display:flex;flex-direction:column">
                 <div style="overflow-y:scroll;display:flex;flex-direction:column;gap:1px;padding-right:2px;flex:1;min-height:0;scrollbar-width:thin;scrollbar-color:var(--fg-5) transparent">
-                  <div class="item"><span class="lab">Example 1</span></div>
-                  <div class="item"><span class="lab">Example 2</span></div>
-                  <div class="item"><span class="lab">Example 3</span></div>
-                  <div class="item"><span class="lab">Example 4</span></div>
-                  <div class="item"><span class="lab">Example 5</span></div>
-                  <div class="item"><span class="lab">Example 6</span></div>
-                  <div class="item"><span class="lab">Example 7</span></div>
-                  <div class="item"><span class="lab">Example 8</span></div>
-                  <div class="item"><span class="lab">Example 9</span></div>
-                  <div class="item"><span class="lab">Example 10</span></div>
-                  <div class="item"><span class="lab">Example 11</span></div>
-                  <div class="item"><span class="lab">Example 12</span></div>
-                  <div class="item"><span class="lab">Example 13</span></div>
-                  <div class="item"><span class="lab">Example 14</span></div>
-                  <div class="item"><span class="lab">Example 15</span></div>
-                  <div class="item"><span class="lab">Example 16</span></div>
-                  <div class="item"><span class="lab">Example 17</span></div>
-                  <div class="item"><span class="lab">Example 18</span></div>
-                  <div class="item"><span class="lab">Example 19</span></div>
-                  <div class="item"><span class="lab">Example 20</span></div>
-                  <div class="item"><span class="lab">Example 21</span></div>
-                  <div class="item"><span class="lab">Example 22</span></div>
-                  <div class="item"><span class="lab">Example 23</span></div>
-                  <div class="item"><span class="lab">Example 24</span></div>
+                  <a><span class="lab">Item 1</span></a>
+                  <a><span class="lab">Item 2</span></a>
+                  <a><span class="lab">Item 3</span></a>
+                  <a><span class="lab">Item 4</span></a>
+                  <a><span class="lab">Item 5</span></a>
+                  <a><span class="lab">Item 6</span></a>
+                  <a><span class="lab">Item 7</span></a>
+                  <a><span class="lab">Item 8</span></a>
+                  <a><span class="lab">Item 9</span></a>
+                  <a><span class="lab">Item 10</span></a>
+                  <a><span class="lab">Item 11</span></a>
+                  <a><span class="lab">Item 12</span></a>
+                  <a><span class="lab">Item 13</span></a>
+                  <a><span class="lab">Item 14</span></a>
+                  <a><span class="lab">Item 15</span></a>
                 </div>
               </div>
             </div>
             <div class="composer">Write a message…</div>
           </div>
         </div>
-        <div class="caption">Only when the menu has already filled the full body height does an internal scrollbar appear. Header and back nav stay pinned; items scroll inside.</div>
+        <div class="caption">Only after the menu has already filled the full body height does an internal scrollbar appear.</div>
       </div>
 
-    </div>
-
-    <div class="grid-2" style="margin-top:16px">
-      <!-- E4: composer reserved zone -->
-      <div class="stage-wrap">
-        <div class="stage-meta">
-          <span class="pill">E4 — reserved bottom inset (composer)</span>
-          <span class="status">composer + safe-area</span>
-        </div>
-        <div class="stage" style="height:300px">
-          <div class="appwin" style="inset:12px">
-            <div class="body">
-              <div class="qrow active"><span class="check"></span><span class="ttl">Reply to Mum about Easter</span><span class="more">⋮</span></div>
-              <div class="qrow"><span class="check"></span><span class="ttl">Pick up oat milk &amp; bread</span><span class="more">⋮</span></div>
-              <div class="qrow"><span class="check"></span><span class="ttl">Review Q2 proposal draft</span><span class="more">⋮</span></div>
-
-              <div class="anchor" style="left:78%;top:78%"></div>
-
-              <!-- ghost outline showing the natural overflow -->
-              <div style="position:absolute;right:8px;width:200px;top:62%;height:50%;border:1.5px dashed var(--color-error);border-radius:12px;opacity:0.55">
-                <div style="position:absolute;left:50%;top:-9px;transform:translateX(-50%);background:var(--color-base-100);font-family:var(--font-mono);font-size:10px;color:var(--color-error);padding:1px 6px;border:1px solid var(--color-error);border-radius:4px">✖ would overlap composer</div>
-              </div>
-
-              <!-- corrected menu sits above composer + 8px, height auto-fits items -->
-              <div class="ctx" style="right:8px;width:200px;bottom:14%">
-                <div class="item"><span class="lab">Complete</span></div>
-                <div class="item"><span class="lab">Set as Focus</span></div>
-                <div class="item hot"><span class="lab">Move to space…</span><span class="chev">›</span></div>
-                <div class="item"><span class="lab">Edit</span></div>
-                <div class="sep"></div>
-                <div class="item"><span class="lab">Abandon</span></div>
-              </div>
-            </div>
-            <div class="composer">Write a message…</div>
-          </div>
-        </div>
-        <div class="caption">Bottom safe zone = <code>composer height + env(safe-area-inset-bottom) + 8px</code>. The menu always stops above it — it never sits on top of the fixed composer.</div>
-      </div>
-
-      <!-- E5: submenu also obeys -->
-      <div class="stage-wrap">
-        <div class="stage-meta">
-          <span class="pill">E5 — submenu obeys the same rules</span>
-          <span class="status">expand + scroll applies to subs</span>
-        </div>
-        <div class="stage" style="height:300px">
-          <div class="appwin" style="inset:12px">
-            <div class="body">
-              <div class="halfline" style="left:50%"></div>
-              <div class="qrow"><span class="check"></span><span class="ttl">Call Dad</span><span class="more">⋮</span></div>
-              <div class="qrow active"><span class="check"></span><span class="ttl">Reply to Mum about Easter</span><span class="more">⋮</span></div>
-              <div class="qrow"><span class="check"></span><span class="ttl">Plan birthday</span><span class="more">⋮</span></div>
-
-              <!-- main menu near bottom on the left, parent item is "Move to space" -->
-              <div class="ctx" style="left:8px;bottom:10%;width:200px">
-                <div class="item"><span class="lab">Complete</span></div>
-                <div class="item"><span class="lab">Set as Focus</span></div>
-                <div class="sep"></div>
-                <div class="item"><span class="lab">Abandon</span></div>
-              </div>
-
-              <!-- submenu in right half, also flips upward to fit -->
-              <div class="ctx" style="left:calc(8px + 200px);bottom:10%;width:38%;border-top-left-radius:0;border-bottom-left-radius:0;border-left:0">
-                <div class="head"><span class="ttl">Move to space</span></div>
-                <div class="item"><span class="ico" style="color:var(--space-color-personal)">●</span><span class="lab">Personal</span></div>
-                <div class="item hot"><span class="ico" style="color:var(--space-color-family)">●</span><span class="lab">Family</span><span class="chev">✓</span></div>
-                <div class="item"><span class="ico" style="color:var(--space-color-work)">●</span><span class="lab">Work</span></div>
-                <div class="sep"></div>
-                <div class="item"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span class="lab">New space…</span></div>
-              </div>
-            </div>
-            <div class="composer">Write a message…</div>
-          </div>
-        </div>
-        <div class="caption">Submenus follow the same rule: snap to the opposite half, expand to body height, scroll only when items still don’t fit. The bottom inset is shared.</div>
-      </div>
     </div>
   </section>
 
   <!-- ============================================================ -->
-  <!-- F: SCROLLED LIST — TRIGGER ON LAST VISIBLE ROW               -->
+  <!-- G: MOTION                                                    -->
   <!-- ============================================================ -->
   <section class="card">
     <div class="head">
-      <h2>F · Scrolled list — menu on the last visible row</h2>
-      <div class="note">A common case: 10 quests in the list, only 8 fit on screen, the user opens the context menu of row 8 — the last visible item right above the composer. The trigger sits in the bottom-right zone, so the menu snaps to the right side and expands upward without crossing the bottom inset.</div>
+      <h2>G · Motion <span class="status new" style="font-size:10px;padding:2px 7px;margin-left:6px">polish</span></h2>
+      <div class="note">Crisp, short, calm. Nothing longer than 260ms. Everything collapses to instant under <code style="font-family:var(--font-mono);font-size:12px">prefers-reduced-motion: reduce</code>.</div>
     </div>
 
-    <div>
-      <div class="stage-wrap">
-        <div class="stage-meta">
-          <span class="pill">F1 — 10 quests, 8 visible, trigger on row 8</span>
-          <span class="status">bottom-right zone · expand upward</span>
-        </div>
-        <div class="stage" style="height:363px">
-          <div class="appwin" style="inset:12px">
-            <div class="body" style="overflow:hidden;position:relative;padding:10px 12px 0 10px;gap:0">
-              <div style="display:flex;flex-direction:column;gap:6px;flex:1;overflow:hidden">
-                <div class="qrow" style="flex:0 0 32px"><span class="check"></span><span class="ttl">Morning walk · 20 min</span><span class="more">⋮</span></div>
-                <div class="qrow" style="flex:0 0 32px"><span class="check"></span><span class="ttl">Reply to Mum about Easter</span><span class="more">⋮</span></div>
-                <div class="qrow" style="flex:0 0 32px"><span class="check"></span><span class="ttl">Pick up oat milk &amp; bread</span><span class="more">⋮</span></div>
-                <div class="qrow" style="flex:0 0 32px"><span class="check"></span><span class="ttl">Send slides to Priya</span><span class="more">⋮</span></div>
-                <div class="qrow" style="flex:0 0 32px"><span class="check"></span><span class="ttl">Review Q2 proposal draft</span><span class="more">⋮</span></div>
-                <div class="qrow" style="flex:0 0 32px"><span class="check"></span><span class="ttl">Book dentist appointment</span><span class="more">⋮</span></div>
-                <div class="qrow" style="flex:0 0 32px"><span class="check"></span><span class="ttl">Pin retro doc</span><span class="more">⋮</span></div>
-                <div class="qrow active" style="flex:0 0 32px"><span class="check"></span><span class="ttl">Plan birthday weekend</span><span class="more" style="color:var(--fg-1);font-weight:700">⋮</span></div>
-                <!-- rows 9 & 10 exist in the data but are clipped below the fold -->
-                <div class="qrow" style="flex:0 0 32px"><span class="check"></span><span class="ttl">Cancel old gym membership</span><span class="more">⋮</span></div>
-                <div class="qrow" style="flex:0 0 32px"><span class="check"></span><span class="ttl">Backup phone photos</span><span class="more">⋮</span></div>
-              </div>
-
-              <!-- scrollbar indicator pinned to the right -->
-              <div style="position:absolute;right:4px;top:10px;bottom:10px;width:3px;background:color-mix(in oklab, var(--fg-1) 6%, transparent);border-radius:2px">
-                <div style="position:absolute;left:0;right:0;top:0;height:80%;background:var(--fg-4);border-radius:2px"></div>
-              </div>
-
-              <!-- trigger marker on row 8's "⋮" -->
-              <div class="anchor-label" style="left:calc(100% - 36px);top:calc(10px + 7 * 32px + 7 * 6px + 16px);transform:translate(-100%, -50%);white-space:nowrap">trigger · row 8</div>
-              <div class="anchor elem" style="left:calc(100% - 22px);top:calc(10px + 7 * 32px + 7 * 6px + 16px);transform:translate(-50%, -50%)"></div>
-
-              <!-- context menu: snaps to right, anchored to bottom inset, expands upward -->
-              <div class="ctx" style="right:8px;width:220px;bottom:8px">
-                <div class="item"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4.5 12.75l6 6 9-13.5"/></svg></span><span class="lab">Complete</span></div>
-                <div class="item"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg></span><span class="lab">Set as Focus</span></div>
-                <div class="item"><span class="ico"><svg viewBox="0 0 24 24"><path d="M16 9.3h5M3 19.6v-5m0 0h5m-5 0l3.2 3.2a8.2 8.2 0 0013.8-3.7"/></svg></span><span class="lab">Move to space…</span><span class="chev">›</span></div>
-                <div class="item"><span class="ico"><svg viewBox="0 0 24 24"><path d="M16.5 3.75l3.75 3.75L7.5 20.25H3.75v-3.75L16.5 3.75z"/></svg></span><span class="lab">Edit</span></div>
-                <div class="item"><span class="ico"><svg viewBox="0 0 24 24"><path d="M8 5h11v14H8zM5 8h11"/></svg></span><span class="lab">Duplicate</span></div>
-                <div class="sep"></div>
-                <div class="item"><span class="ico"><svg viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg></span><span class="lab">Abandon</span></div>
-              </div>
-
-            </div>
-            <div class="composer">Write a message…</div>
-          </div>
-        </div>
-        <div class="caption">Trigger lands in the bottom-right zone (last visible row · right-edge "⋮"). The menu snaps to the right side, anchors its <em>bottom</em> at the bottom inset (composer + safe-area + 8px), and grows upward — so its top sits roughly mid-list rather than spilling onto the composer or off-screen. The list itself stays scrollable; rows 9–10 remain below the fold.</div>
-      </div>
-
-      <div class="stage-wrap" style="margin-top:24px">
-        <div class="stage-meta">
-          <span class="pill">F2 — leftmost trigger position (right after the checkbox)</span>
-          <span class="status">left zone · pinned to composer, expands upward</span>
-        </div>
-        <div class="stage" style="height:363px">
-          <div class="appwin" style="inset:12px">
-            <div class="body" style="overflow:hidden;position:relative;padding:10px 12px 0 10px;gap:0">
-              <div style="display:flex;flex-direction:column;gap:6px;flex:1;overflow:hidden">
-                <div class="qrow" style="flex:0 0 32px"><span class="check"></span><span class="ttl">Morning walk · 20 min</span><span class="more">⋮</span></div>
-                <div class="qrow" style="flex:0 0 32px"><span class="check"></span><span class="ttl">Reply to Mum about Easter</span><span class="more">⋮</span></div>
-                <div class="qrow" style="flex:0 0 32px"><span class="check"></span><span class="ttl">Pick up oat milk &amp; bread</span><span class="more">⋮</span></div>
-                <div class="qrow" style="flex:0 0 32px"><span class="check"></span><span class="ttl">Send slides to Priya</span><span class="more">⋮</span></div>
-                <div class="qrow" style="flex:0 0 32px"><span class="check"></span><span class="ttl">Review Q2 proposal draft</span><span class="more">⋮</span></div>
-                <div class="qrow" style="flex:0 0 32px"><span class="check"></span><span class="ttl">Book dentist appointment</span><span class="more">⋮</span></div>
-                <div class="qrow" style="flex:0 0 32px"><span class="check"></span><span class="ttl">Pin retro doc</span><span class="more">⋮</span></div>
-                <div class="qrow active" style="flex:0 0 32px"><span class="check"></span><span class="ttl">Plan birthday weekend</span><span class="more">⋮</span></div>
-                <div class="qrow" style="flex:0 0 32px"><span class="check"></span><span class="ttl">Cancel old gym membership</span><span class="more">⋮</span></div>
-                <div class="qrow" style="flex:0 0 32px"><span class="check"></span><span class="ttl">Backup phone photos</span><span class="more">⋮</span></div>
-              </div>
-
-              <!-- "checkbox = own target" boundary marker on row 8 -->
-              <!-- Row 8 (active) center y = 10 + 7*38 + 16 = 292. Checkbox right edge x = 10 (body pad) + 8 (row pad) + 14 (check) = 32. Trigger zone starts at 32 + 8 (gap) = 40. -->
-              <div style="position:absolute;left:32px;top:280px;height:24px;width:1px;background:var(--color-error);opacity:0.6"></div>
-              <div style="position:absolute;left:36px;top:248px;font-family:var(--font-mono);font-size:9.5px;color:var(--color-error);letter-spacing:0.02em;line-height:1.2;white-space:nowrap">checkbox = own target →<br>menu zone starts here</div>
-
-              <!-- trigger marker on row 8, just to the right of the checkbox -->
-              <div class="anchor-label" style="left:64px;top:292px;transform:translate(0,-50%);white-space:nowrap">long-press · row 8 · leftmost x</div>
-              <div class="anchor" style="left:42px;top:292px;transform:translate(-50%, -50%)"></div>
-
-              <!-- context menu: snaps to LEFT, anchors at the bottom inset (right above the composer), expands upward -->
-              <div class="ctx" style="left:8px;bottom:8px;width:220px">
-                <div class="item"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4.5 12.75l6 6 9-13.5"/></svg></span><span class="lab">Complete</span></div>
-                <div class="item"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg></span><span class="lab">Set as Focus</span></div>
-                <div class="item"><span class="ico"><svg viewBox="0 0 24 24"><path d="M16 9.3h5M3 19.6v-5m0 0h5m-5 0l3.2 3.2a8.2 8.2 0 0013.8-3.7"/></svg></span><span class="lab">Move to space…</span><span class="chev">›</span></div>
-                <div class="item"><span class="ico"><svg viewBox="0 0 24 24"><path d="M16.5 3.75l3.75 3.75L7.5 20.25H3.75v-3.75L16.5 3.75z"/></svg></span><span class="lab">Edit</span></div>
-                <div class="item"><span class="ico"><svg viewBox="0 0 24 24"><path d="M8 5h11v14H8zM5 8h11"/></svg></span><span class="lab">Duplicate</span></div>
-                <div class="sep"></div>
-                <div class="item"><span class="ico"><svg viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg></span><span class="lab">Abandon</span></div>
-              </div>
-            </div>
-            <div class="composer">Write a message…</div>
-          </div>
-        </div>
-        <div class="caption">Mirror of F1, but at the leftmost trigger position. The checkbox owns its own click target — long-press / right-click on it toggles the quest, not the menu — so the row's context-menu zone starts <em>just past</em> the checkbox. Triggering on the last visible row (row 8) at this leftmost x puts the trigger in the bottom-left zone, so the menu snaps to the left side (8px from the app-window edge), pins its <em>bottom</em> to the composer, and grows upward as items demand.</div>
-      </div>
-    </div>
+    <table class="mot">
+      <thead><tr><th>Transition</th><th>Duration</th><th>Easing</th><th>Property</th></tr></thead>
+      <tbody>
+        <tr><td>Row hover</td><td><code>existing</code></td><td><code>—</code></td><td>existing <code>.menu a:hover</code>; no transition (snap on hover, matches the app)</td></tr>
+        <tr><td>Surface open</td><td><code>160ms</code></td><td><code>ease-out</code></td><td><code>opacity</code> + <code>scale 0.96 → 1</code> from anchored edge</td></tr>
+        <tr><td>Scrim fade</td><td><code>160ms</code></td><td><code>ease</code></td><td><code>opacity 0 → 1</code>, paired with surface</td></tr>
+        <tr><td>Accordion expand / collapse</td><td><code>200ms</code></td><td><code>ease</code></td><td><code>grid-template-rows: 0fr ↔ 1fr</code></td></tr>
+        <tr><td>Chevron rotate</td><td><code>200ms</code></td><td><code>ease</code></td><td><code>transform: rotate(0 → 90deg)</code>, paired with accordion</td></tr>
+        <tr><td>Bottom-sheet entrance</td><td><code>260ms</code></td><td><code>cubic-bezier(.34, 1.4, .64, 1)</code></td><td><code>translateY(100% → 0)</code> with gentle overshoot</td></tr>
+        <tr><td>Bottom-sheet drag</td><td>—</td><td>1:1 to finger</td><td><code>translateY</code> tracks pointer; ≤ 30px rubber-band above rest</td></tr>
+        <tr><td>Bottom-sheet dismiss</td><td><code>220ms</code></td><td><code>ease-in</code></td><td>release past <code>120px</code> or <code>v &gt; 0.6</code> → animates out</td></tr>
+        <tr><td>Reduced motion</td><td><code>0ms</code></td><td>—</td><td>all of the above collapse to instant show/hide</td></tr>
+      </tbody>
+    </table>
   </section>
 
   <!-- ============================================================ -->
-  <!-- D: STATE / API NOTES                                         -->
+  <!-- OUT OF SCOPE                                                 -->
   <!-- ============================================================ -->
   <section class="card">
     <div class="head">
-      <h2>D · API &amp; consumer impact</h2>
-      <div class="note">Implementation deltas the spec implies for <code>useContextMenu</code> and consumers.</div>
+      <h2>Out of scope</h2>
     </div>
-
-    <div class="grid-2">
-      <div class="rule">
-        <div class="k">Composable — useContextMenu</div>
-        <div class="v">Exposes <code>trigger: { kind: 'pointer' | 'element', x, y, rect? }</code> so callers describe whether the menu is opened from a cursor or a focusable element.</div>
-      </div>
-      <div class="rule">
-        <div class="k">Component — ContextMenu.vue</div>
-        <div class="v">Placement is computed from app-window dimensions, trigger point, and chosen side. Width is <code>min(50% aw, 240px)</code>.</div>
-      </div>
-      <div class="rule">
-        <div class="k">Submenu</div>
-        <div class="v">Placed in the second half of the app window and constrained to the viewport. When two surfaces cannot fit, the submenu opens in-place over the main with back navigation.</div>
-      </div>
-      <div class="rule">
-        <div class="k">Consumers to verify</div>
-        <div class="v"><code>QuestList.vue</code> rows (right-click + three-dot) and <code>ActiveQuestPanel.vue</code> (three-dot only) — both go through the shared composable, so no per-call rework.</div>
-      </div>
+    <div style="font-size:13px;color:var(--fg-3);line-height:1.6;text-wrap:pretty">
+      <b style="color:var(--fg-1);font-weight:500">No new menu commands.</b> No Duplicate, Pin, Snooze, Copy, quick-date — none of it. <b style="color:var(--fg-1);font-weight:500">No domain-model changes.</b> Placement rules from #21 are preserved as-is. Implementation lifts the polish additions on top of <code style="font-family:var(--font-mono);font-size:12px;background:var(--color-base-100);border-radius:3px;padding:1px 5px">ui_kits/app/kit.css</code> <code style="font-family:var(--font-mono);font-size:12px;background:var(--color-base-100);border-radius:3px;padding:1px 5px">.menu</code> / <code style="font-family:var(--font-mono);font-size:12px;background:var(--color-base-100);border-radius:3px;padding:1px 5px">.menu a</code> — base styles do not change, the new bits are <code style="font-family:var(--font-mono);font-size:12px;background:var(--color-base-100);border-radius:3px;padding:1px 5px">.ico</code> / <code style="font-family:var(--font-mono);font-size:12px;background:var(--color-base-100);border-radius:3px;padding:1px 5px">.lab</code> / <code style="font-family:var(--font-mono);font-size:12px;background:var(--color-base-100);border-radius:3px;padding:1px 5px">.tr</code> slots, <code style="font-family:var(--font-mono);font-size:12px;background:var(--color-base-100);border-radius:3px;padding:1px 5px">.danger</code> modifier, <code style="font-family:var(--font-mono);font-size:12px;background:var(--color-base-100);border-radius:3px;padding:1px 5px">.acc</code> accordion, and <code style="font-family:var(--font-mono);font-size:12px;background:var(--color-base-100);border-radius:3px;padding:1px 5px">.sheet</code> form. The rest of the engineering work is binding ARIA + keyboard nav + the drag handler.
     </div>
   </section>
 

@@ -378,3 +378,25 @@ _[tool: snip]_
 
 Removed the title `<div class="head">` from all four main-menu instances (A "Quest actions", E3 "Quest actions 1/24", F1 and F2 "Plan birthday weekend"). Submenu titles remain ("Move to space" in B1/B2/E5) since they need the breadcrumb.
 
+## User
+
+Refetch the latest version of the app and compare differences. I would like to make some changes to the context sub-menu style on the narrow screens. Right now, it is open on the top of the screen, but I would like to move it to the bottom as well
+
+## Assistant
+
+_[tool: snip]_
+
+_[tool: list_files]_
+
+_[tool: grep]_
+
+_[tool: read_file]_
+
+_[tool: str_replace_edit]_
+
+_[tool: show_to_user]_
+
+_[tool: snip]_
+
+C2's narrow-fallback submenu now opens pinned to the bottom (right above the composer) and grows upward, matching the bottom-anchored behavior used in F1/F2. Caption and the "Narrow fallback" rule text updated accordingly.
+
