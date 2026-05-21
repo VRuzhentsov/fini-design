@@ -1,0 +1,149 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Toast</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<script src="_theme.js" defer></script>
+<style>
+  html,body{margin:0;background:var(--color-page-bg);font-family:var(--font-sans);color:var(--fg-1)}
+  body{padding:16px;display:flex;flex-direction:column;gap:14px;box-sizing:border-box;min-height:100vh}
+
+  /* Section card (matches other preview/* files) */
+  .sect{background:var(--color-base-200);border-radius:12px;padding:12px 14px 16px;display:flex;flex-direction:column;gap:12px;box-sizing:border-box}
+  .sect h2{margin:0;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--fg-3);opacity:0.9}
+  .sect .help{margin:0;font-size:11.5px;line-height:1.5;color:var(--fg-3)}
+
+  /* Toast stage — mock viewport showing the toast at its natural position */
+  .stage{
+    position:relative;
+    height:120px;
+    background:var(--color-base-100);
+    border:1px solid var(--color-border-soft);
+    border-radius:10px;
+    overflow:hidden;
+  }
+  .stage .floor{
+    position:absolute;left:0;right:0;bottom:0;height:36px;
+    background:var(--color-base-200);
+    border-top:1px solid var(--color-border-soft);
+  }
+
+  /* Toast — mirrors ui_kits/app/kit.css .toast verbatim. */
+  .toast{
+    position:absolute;
+    left:50%;
+    bottom:18px;
+    transform:translateX(-50%);
+    display:inline-flex;align-items:center;gap:10px;
+    padding:10px 14px 10px 16px;
+    background:var(--fg-1);
+    color:var(--color-base-100);
+    border-radius:999px;
+    font-size:13px;font-weight:500;
+    box-shadow:0 8px 24px rgba(0,0,0,0.25);
+    white-space:nowrap;
+    z-index:2;
+  }
+  .toast .toast-action{
+    font:600 12px/1 var(--font-sans);
+    color:var(--color-base-100);
+    background:transparent;border:0;cursor:pointer;
+    padding:4px 0 4px 8px;
+    border-left:1px solid rgba(255,255,255,0.25);
+    opacity:0.9;
+  }
+  .toast .toast-action:hover{opacity:1}
+  .toast .toast-ic{
+    width:14px;height:14px;flex-shrink:0;color:var(--color-success);
+  }
+  .toast .toast-ic.err{color:var(--color-error)}
+
+  .meta{
+    display:flex;align-items:center;gap:8px;
+    font-size:11px;color:var(--fg-3);
+  }
+  .meta .kbd{
+    font-family:var(--font-mono);font-size:11px;
+    padding:1px 6px;border-radius:4px;
+    background:var(--color-base-100);
+    border:1px solid var(--color-border-soft);
+  }
+
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width: 640px){.row{grid-template-columns:1fr}}
+
+  .api{
+    background:var(--color-base-100);
+    border:1px solid var(--color-border-soft);
+    border-radius:8px;
+    padding:10px 12px;
+    font:11.5px/1.5 var(--font-mono);
+    color:var(--fg-2);
+    white-space:pre-wrap;
+  }
+  .api .k{color:var(--color-primary)}
+  .api .s{color:var(--color-success)}
+</style></head><body>
+
+  <!-- Anatomy + base styling -->
+  <section class="sect">
+    <h2>Toast</h2>
+    <p class="help">A transient, dismissable confirmation message. Fixed pill, centered above the composer / bottom safe-area. One per moment — toasts replace, never stack. Auto-dismisses after ~1.8s by default. Re-uses the app shell's existing toast styling.</p>
+    <div class="stage">
+      <div class="floor"></div>
+      <div class="toast">Quest added</div>
+    </div>
+    <div class="meta">
+      <span class="kbd">bg</span> <code>var(--fg-1)</code>
+      <span class="kbd">fg</span> <code>var(--color-base-100)</code>
+      <span class="kbd">radius</span> 999px
+      <span class="kbd">shadow</span> 0 8px 24px rgba(0,0,0,0.25)
+      <span class="kbd">in</span> 150ms ease-out
+    </div>
+  </section>
+
+  <!-- Standard product toasts -->
+  <section class="sect">
+    <h2>Standard messages</h2>
+    <p class="help">Plain pill. One short sentence, sentence case, no period (per the voice guide).</p>
+    <div class="row">
+      <div class="stage"><div class="floor"></div><div class="toast">Quest added</div></div>
+      <div class="stage"><div class="floor"></div><div class="toast">Quest completed</div></div>
+      <div class="stage"><div class="floor"></div><div class="toast">Quest abandoned</div></div>
+      <div class="stage"><div class="floor"></div><div class="toast">Reactivated</div></div>
+    </div>
+  </section>
+
+  <!-- Toast with action (e.g. Open location) -->
+  <section class="sect">
+    <h2>With trailing action</h2>
+    <p class="help">A single trailing action follows a 1px vertical divider. Use sparingly — the toast must remain readable at a glance. Use this variant when the user almost-certainly wants a next step (e.g. revealing a file in the file manager).</p>
+    <div class="row">
+      <div class="stage">
+        <div class="floor"></div>
+        <div class="toast">
+          Backup exported<button class="toast-action">Open location</button>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="floor"></div>
+        <div class="toast">
+          Backup imported
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Used by surface guide -->
+  <section class="sect">
+    <h2>Used by</h2>
+    <p class="help"><code>FocusView</code> · <code>HistoryView</code> · <code>SettingsView</code> · <code>SettingsView/Backup</code>. Triggered through the global ToastStack store; only one toast is visible at a time.</p>
+  </section>
+
+  <!-- API reference -->
+  <section class="sect">
+    <h2>Props</h2>
+    <pre class="api"><span class="k">message</span>:  <span class="s">string</span>           // required, &le; ~40 chars
+<span class="k">action</span>:   <span class="s">string</span> | undefined // optional trailing-action label
+<span class="k">onAction</span>: <span class="s">() => void</span>      // called when action is clicked
+<span class="k">duration</span>: <span class="s">number</span>          // ms, default 1800</pre>
+  </section>
+
+</body></html>
